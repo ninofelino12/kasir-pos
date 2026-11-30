@@ -64,13 +64,30 @@
     .toast.success { background: #10b981; }
     kbd { background: #e5e7eb; border-radius: 4px; padding: 1px 6px; font-size: 12px; font-family: ui-monospace, monospace; }
     .hint { color: #6b7280; font-size: 13px; margin-top: 6px; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: #065f46; color: #d1fae5; }
+    .status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
+    .status-pill.offline { background: #7f1d1d; color: #fee2e2; }
+    .status-pill.offline .dot { background: #f87171; }
+    .cache-note { font-size: 11px; color: #9ca3af; }
+    .pending-list { display: flex; flex-direction: column; gap: 8px; max-height: 170px; overflow-y: auto; }
+    .pending-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 8px; }
+    .pending-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pending-item .label { flex: 1; min-width: 0; }
+    .pending-item .meta { color: #6b7280; font-size: 12px; }
+    .pending-item .err { color: #ef4444; font-size: 12px; margin-top: 2px; }
+    .pending-empty { color: #6b7280; font-size: 13px; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="topbar">
       <h1>Kasir POS</h1>
-      <span class="badge" id="invoiceBadge">INV-0000</span>
+      <div class="topbar-right">
+        <span class="status-pill" id="netStatus"><span class="dot"></span><span id="netText">Online</span></span>
+        <span class="badge" id="pendingBadge" style="display:none;">0 menunggu</span>
+        <span class="badge" id="invoiceBadge">INV-0000</span>
+      </div>
     </div>
     <div class="grid">
       <!-- Kolom utama: produk + keranjang -->
@@ -78,7 +95,10 @@
         <div class="card">
           <div class="card-head">
             <span>Produk</span>
-            <span id="productCount" style="font-size:12px; color:#6b7280;"></span>
+            <span style="display:flex; align-items:center; gap:8px;">
+              <span class="cache-note" id="cacheNote"></span>
+              <span id="productCount" style="font-size:12px; color:#6b7280;"></span>
+            </span>
           </div>
           <div class="card-body">
             <div class="barcode-area">
@@ -157,6 +177,17 @@
           </div>
         </div>
 
+        <div class="card">
+          <div class="card-head">
+            <span>Transaksi offline (<span id="pendingCount">0</span>)</span>
+            <button class="btn-secondary btn-sm" id="syncBtn">Sinkronkan</button>
+          </div>
+          <div class="card-body">
+            <div class="pending-list" id="pendingList"><div class="pending-empty">Tidak ada transaksi menunggu.</div></div>
+            <div class="hint">Transaksi tetap bisa dibuat tanpa internet: data disimpan di perangkat, lalu dikirim ke database saat online.</div>
+          </div>
+        </div>
+
         <button class="btn-primary" id="checkoutBtn" style="width:100%; margin-top:8px; padding:12px;" disabled>Checkout</button>
         <div class="hint" id="checkoutHint" style="text-align:center; margin-top:6px;">Tambahkan minimal 1 item untuk checkout.</div>
       </div>
@@ -173,6 +204,14 @@
       let selectedCustomer = null;
       let customers = [];
       let invoiceNext = 'INV-0000';
+
+      const DB_NAME = 'kasir-pos-offline';
+      const DB_VERSION = 1;
+      let cachedProducts = [];
+      let outbox = [];
+      let networkOnline = navigator.onLine;
+      let syncing = false;
+      let dbPromise = null;
 
       const $ = function (s) { return document.querySelector(s); };
       const barcodeInput = $('#barcodeInput');
@@ -218,6 +257,232 @@
         return 'Rp ' + Number(n).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
       }
 
+      function formatTime(value) {
+        var d = value instanceof Date ? value : new Date(value);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function openDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise(function (resolve, reject) {
+          if (!window.indexedDB) { reject(new Error('IndexedDB tidak tersedia')); return; }
+          var req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains('products')) { db.createObjectStore('products', { keyPath: 'id' }); }
+            if (!db.objectStoreNames.contains('meta')) { db.createObjectStore('meta', { keyPath: 'key' }); }
+            if (!db.objectStoreNames.contains('outbox')) { db.createObjectStore('outbox', { keyPath: 'local_id' }); }
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error || new Error('Gagal membuka IndexedDB')); };
+        });
+        return dbPromise;
+      }
+
+      function idbRun(storeName, mode, fn) {
+        return openDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(storeName, mode);
+            var request = fn(tx.objectStore(storeName));
+            tx.oncomplete = function () { resolve(request ? request.result : undefined); };
+            tx.onerror = function () { reject(tx.error); };
+            tx.onabort = function () { reject(tx.error); };
+          });
+        });
+      }
+
+      function cacheProducts(list) {
+        return openDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(['products', 'meta'], 'readwrite');
+            var products = tx.objectStore('products');
+            products.clear();
+            list.forEach(function (p) { products.put(p); });
+            tx.objectStore('meta').put({ key: 'products_synced_at', value: new Date().toISOString() });
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error); };
+          });
+        });
+      }
+
+      function readCachedProducts() {
+        return idbRun('products', 'readonly', function (os) { return os.getAll(); });
+      }
+
+      function readMeta(key) {
+        return idbRun('meta', 'readonly', function (os) { return os.get(key); }).then(function (row) {
+          return row ? row.value : null;
+        });
+      }
+
+      function writeMeta(key, value) {
+        return idbRun('meta', 'readwrite', function (os) { return os.put({ key: key, value: value }); });
+      }
+
+      function readOutbox() {
+        return idbRun('outbox', 'readonly', function (os) { return os.getAll(); });
+      }
+
+      function putOutbox(entry) {
+        return idbRun('outbox', 'readwrite', function (os) { return os.put(entry); });
+      }
+
+      function deleteOutbox(localID) {
+        return idbRun('outbox', 'readwrite', function (os) { return os.delete(localID); });
+      }
+
+      function sortByCreated(a, b) {
+        return String(a.created_at).localeCompare(String(b.created_at));
+      }
+
+      function setCacheNote(text) {
+        var el = $('#cacheNote');
+        if (el) el.textContent = text;
+      }
+
+      function setOnline(isOnline) {
+        networkOnline = isOnline;
+        var pill = $('#netStatus');
+        if (pill) pill.classList.toggle('offline', !isOnline);
+        var text = $('#netText');
+        if (text) text.textContent = isOnline ? 'Online' : 'Offline';
+        if (!isOnline) invoiceBadge.textContent = 'INV offline';
+      }
+
+      function renderPending() {
+        var count = outbox.length;
+        var badge = $('#pendingBadge');
+        badge.textContent = count + ' menunggu';
+        badge.style.display = count > 0 ? 'inline-block' : 'none';
+        $('#pendingCount').textContent = count;
+
+        var list = $('#pendingList');
+        if (count === 0) {
+          list.innerHTML = '<div class="pending-empty">Tidak ada transaksi menunggu.</div>';
+          return;
+        }
+
+        var rows = outbox.slice().sort(sortByCreated);
+        var html = '';
+        rows.forEach(function (t) {
+          var snap = t.snapshot || {};
+          var itemCount = (snap.items || []).length;
+          html += '<div class="pending-item">' +
+            '<div class="label">' +
+              '<div><strong>' + escapeHTML(t.local_invoice) + '</strong> \u00b7 ' + formatMoney(snap.total || 0) + '</div>' +
+              '<div class="meta">' + formatTime(t.created_at) + ' \u00b7 ' + escapeHTML(snap.payment_method || '-') + ' \u00b7 ' + itemCount + ' item' + (snap.customer ? ' \u00b7 ' + escapeHTML(snap.customer) : '') + '</div>' +
+              (t.error ? '<div class="err">Gagal: ' + escapeHTML(t.error) + '</div>' : '') +
+            '</div>' +
+            '<button class="btn-secondary btn-sm" data-remove-id="' + escapeHTML(t.local_id) + '">Hapus</button>' +
+          '</div>';
+        });
+        list.innerHTML = html;
+
+        list.querySelectorAll('button[data-remove-id]').forEach(function (btn) {
+          btn.addEventListener('click', async function () {
+            var id = btn.getAttribute('data-remove-id');
+            if (!confirm('Hapus transaksi offline ini? Transaksi tidak akan dikirim ke database.')) return;
+            try {
+              await deleteOutbox(id);
+              outbox = outbox.filter(function (x) { return x.local_id !== id; });
+              renderPending();
+              showToast('Transaksi offline dihapus.', '');
+            } catch (e) {
+              showToast('Gagal menghapus: ' + e.message, 'error');
+            }
+          });
+        });
+      }
+
+      async function queueOffline(payload, snapshot) {
+        try {
+          var counter = (await readMeta('offline_counter')) || 0;
+          counter += 1;
+          await writeMeta('offline_counter', counter);
+          var entry = {
+            local_id: 'off-' + Date.now() + '-' + counter,
+            local_invoice: 'OFF-' + counter,
+            created_at: new Date().toISOString(),
+            payload: payload,
+            snapshot: snapshot,
+            status: 'pending',
+            error: null,
+            attempts: 0
+          };
+          await putOutbox(entry);
+          outbox.push(entry);
+          renderPending();
+          resetCart();
+          showToast('Offline: ' + entry.local_invoice + ' \u00b7 ' + formatMoney(snapshot.total) + ' disimpan, menunggu sinkron.', 'success');
+        } catch (e) {
+          showToast('Gagal menyimpan transaksi offline: ' + e.message, 'error');
+        }
+      }
+
+      async function syncPending() {
+        if (syncing) return;
+        if (!navigator.onLine) {
+          showToast('Masih offline. Sambungkan internet untuk sinkronisasi.', 'error');
+          return;
+        }
+        if (outbox.length === 0) {
+          showToast('Tidak ada transaksi untuk disinkronkan.', '');
+          return;
+        }
+
+        syncing = true;
+        var syncBtn = $('#syncBtn');
+        syncBtn.disabled = true;
+        syncBtn.textContent = 'Menyinkronkan...';
+
+        var rows = outbox.slice().sort(sortByCreated);
+        var sent = 0;
+        var failed = 0;
+        var networkError = false;
+
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i];
+          try {
+            var res = await fetch(API + '/transactions', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(row.payload)
+            });
+            var data = {};
+            try { data = await res.json(); } catch (e2) { data = {}; }
+            if (!res.ok) {
+              failed += 1;
+              row.status = 'failed';
+              row.error = data.error || res.statusText;
+              row.attempts = (row.attempts || 0) + 1;
+              await putOutbox(row);
+              continue;
+            }
+            sent += 1;
+            await deleteOutbox(row.local_id);
+            outbox = outbox.filter(function (x) { return x.local_id !== row.local_id; });
+          } catch (e) {
+            networkError = true;
+            break;
+          }
+        }
+
+        syncing = false;
+        syncBtn.disabled = false;
+        syncBtn.textContent = 'Sinkronkan';
+        renderPending();
+        await refreshInvoice();
+
+        if (sent > 0) {
+          showToast('Sinkron selesai: ' + sent + ' transaksi terkirim' + (failed ? ', ' + failed + ' gagal.' : '.'), failed ? 'error' : 'success');
+        } else if (failed > 0) {
+          showToast('Sinkron selesai, ' + failed + ' transaksi ditolak server.', 'error');
+        } else if (networkError) {
+          showToast('Koneksi terputus saat sinkronisasi. Transaksi tetap tersimpan.', 'error');
+        }
+      }
+
       function buildTableRowHtml(p) {
         var skuPart = p.sku ? '[' + escapeHTML(p.sku) + ']' : '';
         var barcodePart = p.barcode ? ' &middot; ' + escapeHTML(p.barcode) : '';
@@ -233,12 +498,42 @@
       }
 
       async function loadProducts(query) {
+        if (networkOnline) {
+          try {
+            var data = await fetchJSON('/products');
+            var list = Array.isArray(data) ? data : [];
+            cachedProducts = list;
+            renderProducts(list);
+            try {
+              await cacheProducts(list);
+              setCacheNote('cache ' + formatTime(new Date()));
+            } catch (e) {
+              setCacheNote('cache gagal disimpan');
+            }
+            return;
+          } catch (e) {
+            showToast('Server tidak terjangkau, memakai cache lokal.', 'error');
+          }
+        }
+        await loadProductsFromCache();
+      }
+
+      async function loadProductsFromCache() {
         try {
-          var url = '/products' + (query ? '?search=' + encodeURIComponent(query) : '');
-          var data = await fetchJSON(url);
-          renderProducts(data);
+          var rows = await readCachedProducts();
+          cachedProducts = Array.isArray(rows) ? rows : [];
+          renderProducts(cachedProducts);
+          var syncedAt = await readMeta('products_synced_at');
+          if (cachedProducts.length === 0) {
+            setCacheNote('belum ada cache');
+            showToast('Belum ada data produk tersimpan di perangkat.', 'error');
+            return;
+          }
+          setCacheNote(syncedAt ? 'cache ' + formatTime(syncedAt) : 'cache lokal');
         } catch (e) {
-          showToast('Gagal memuat produk: ' + e.message, 'error');
+          renderProducts([]);
+          setCacheNote('cache tidak tersedia');
+          showToast('Cache produk tidak tersedia: ' + e.message, 'error');
         }
       }
 
@@ -265,10 +560,33 @@
         });
       }
 
+      function findCachedProduct(q) {
+        var term = String(q).toLowerCase();
+        return cachedProducts.find(function (p) {
+          return (p.barcode && String(p.barcode).toLowerCase() === term) ||
+                 (p.sku && String(p.sku).toLowerCase() === term) ||
+                 (p.name && String(p.name).toLowerCase().indexOf(term) !== -1);
+        }) || null;
+      }
+
       async function searchBarcodeOrSKU(q) {
         q = (q || '').trim();
         if (!q) {
+          if (!networkOnline && cachedProducts.length > 0) {
+            renderProducts(cachedProducts);
+            return;
+          }
           await loadProducts('');
+          return;
+        }
+        if (!networkOnline) {
+          var cached = findCachedProduct(q);
+          if (cached) {
+            addToCart(cached.id, 1, cached.selling_price, cached.name);
+            showToast('+' + cached.name, 'success');
+            return;
+          }
+          showToast('Produk "' + q + '" tidak ada di cache lokal.', 'error');
           return;
         }
         try {
@@ -282,9 +600,14 @@
           addToCart(p2.id, 1, p2.selling_price, p2.name);
           showToast('+' + p2.name, 'success');
           return;
-        } catch (e) { /* SKU tidak ketemu */ }
-        await loadProducts('');
-        showToast('Cari produk dari daftar (nama/SKU/barcode: ' + q + ')', 'error');
+        } catch (e) { /* SKU tidak ketemu, coba cache */ }
+        var found = findCachedProduct(q);
+        if (found) {
+          addToCart(found.id, 1, found.selling_price, found.name);
+          showToast('+' + found.name, 'success');
+          return;
+        }
+        showToast('Produk "' + q + '" tidak ditemukan.', 'error');
       }
 
       function addToCart(productID, qty, price, name) {
@@ -402,7 +725,18 @@
           var url = '/customers' + (q ? '?search=' + encodeURIComponent(q) : '');
           var data = await fetchJSON(url);
           renderCustomers(data);
+          if (!q) {
+            writeMeta('customers', Array.isArray(data) ? data : []).catch(function () {});
+          }
         } catch (e) {
+          try {
+            var cached = await readMeta('customers');
+            if (Array.isArray(cached)) {
+              renderCustomers(cached);
+              showToast('Customer dari cache lokal.', '');
+              return;
+            }
+          } catch (e2) { /* cache tidak tersedia */ }
           showToast('Gagal memuat customer: ' + e.message, 'error');
         }
       }
@@ -450,12 +784,16 @@
       }
 
       async function refreshInvoice() {
+        if (!navigator.onLine) {
+          invoiceBadge.textContent = 'INV offline';
+          return;
+        }
         try {
           var data = await fetchJSON('/invoice/number');
           invoiceNext = data.invoice_number;
           invoiceBadge.textContent = invoiceNext;
         } catch (e) {
-          invoiceBadge.textContent = 'INV-???';
+          invoiceBadge.textContent = networkOnline ? 'INV-???' : 'INV offline';
         }
       }
 
@@ -485,6 +823,11 @@
           amountPaid.focus();
           return;
         }
+        if (paid + 0.001 < total) {
+          showToast('Uang dibayar kurang dari total ' + formatMoney(total), 'error');
+          amountPaid.focus();
+          return;
+        }
 
         var items = cart.map(function (c) {
           return { product_id: c.id, quantity: c.qty };
@@ -499,22 +842,35 @@
           items: items
         };
 
+        var snapshot = {
+          total: total,
+          payment_method: paymentMethod.value,
+          customer: selectedCustomer ? selectedCustomer.name : null,
+          items: cart.map(function (c) { return { product_id: c.id, name: c.name, quantity: c.qty, price: c.price }; })
+        };
+
+        if (!navigator.onLine) {
+          await queueOffline(payload, snapshot);
+          return;
+        }
+
         try {
           var res = await fetch(API + '/transactions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          var data = await res.json();
+          var data = {};
+          try { data = await res.json(); } catch (e2) { data = {}; }
           if (!res.ok) {
             showToast('Checkout gagal: ' + (data.error || res.statusText), 'error');
             return;
           }
           showToast('Selesai: ' + data.invoice_number + ' \u2014 ' + formatMoney(total), 'success');
-          await refreshInvoice();
           resetCart();
+          await refreshInvoice();
         } catch (e) {
-          showToast('Checkout gagal: ' + e.message, 'error');
+          await queueOffline(payload, snapshot);
         }
       }
 
@@ -524,6 +880,8 @@
         amountPaid.value = '';
         window._discount = 0;
         window._tax = 0;
+        $('#discountInput').value = '0';
+        $('#taxInput').value = '0';
         renderCart();
         customerHint.textContent = 'Pilih customer dari daftar, atau kosongkan untuk transaksi tanpa customer.';
         renderCustomers(customers);
@@ -562,6 +920,17 @@
         }
       });
       clearCartBtn.addEventListener('click', resetCart);
+      $('#syncBtn').addEventListener('click', syncPending);
+      window.addEventListener('online', function () {
+        setOnline(true);
+        showToast('Online kembali. Menyinkronkan transaksi...', 'success');
+        refreshInvoice();
+        syncPending();
+      });
+      window.addEventListener('offline', function () {
+        setOnline(false);
+        showToast('Koneksi terputus. Mode offline aktif.', 'error');
+      });
       amountPaid.addEventListener('input', updateSummary);
       checkoutBtn.addEventListener('click', checkout);
       $('#discountInput').addEventListener('input', function () {
@@ -575,9 +944,24 @@
 
       // Init
       (async function init() {
+        setOnline(navigator.onLine);
+        try {
+          outbox = (await readOutbox()) || [];
+        } catch (e) {
+          outbox = [];
+        }
+        try {
+          cachedProducts = (await readCachedProducts()) || [];
+        } catch (e) {
+          cachedProducts = [];
+        }
+        renderPending();
         await loadProducts('');
         await loadCustomers('');
-        await refreshInvoice();
+        if (navigator.onLine) {
+          await refreshInvoice();
+          await syncPending();
+        }
       })();
     })();
   </script>
