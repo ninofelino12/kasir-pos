@@ -1,12 +1,23 @@
 package handler
 
 import (
+	_ "embed"
 	"encoding/json"
 	"net/http"
 	"strings"
 
 	"kasir/internal/handlers"
 )
+
+//go:embed cashier.html
+var cashierHTML []byte
+
+func ServeCashierPage(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	// tampilkan halaman kasir yang tertanam (embedded)
+	w.Write(cashierHTML)
+}
 
 func Handler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
@@ -21,7 +32,9 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 
 	path := strings.Trim(r.URL.Path, "/")
 	switch {
-	case path == "" || path == "health":
+	case path == "":
+		ServeCashierPage(w, r)
+	case path == "health":
 		handlers.HandlePing(w, r)
 	case path == "categories":
 		handlers.HandleCategories(w, r)
