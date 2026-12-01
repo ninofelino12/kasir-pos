@@ -31,8 +31,12 @@ func main() {
 	})
 	http.HandleFunc("/", h.Handler)
 
-	log.Println("Server berjalan di http://localhost:8080")
-	if err := http.ListenAndServe(":8080", nil); err != nil {
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	log.Printf("Server berjalan di http://localhost:%s", port)
+	if err := http.ListenAndServe(":"+port, nil); err != nil {
 		log.Fatal(err)
 	}
 }
