@@ -222,15 +222,15 @@ func HandleInvoiceNumber(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-		var invoiceNum int64
+	var invoiceNum int64
 	err = database.QueryRow(
-		"SELECT COALESCE(MAX((SUBSTRING(invoice_number FROM 5)::INTEGER)), 0) + 1 FROM transactions",
+		"SELECT COALESCE(MAX((SUBSTRING(invoice_number FROM 5)::INTEGER)), 0) + 1 FROM pos_transactions",
 	).Scan(&invoiceNum)
 
 	if err != nil {
-			http.Error(w, `{"error":"failed to generate invoice"}`, http.StatusInternalServerError)
-			return
-		}
+		http.Error(w, `{"error":"failed to generate invoice"}`, http.StatusInternalServerError)
+		return
+	}
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]interface{}{
