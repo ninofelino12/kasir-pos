@@ -1,0 +1,61 @@
+name: Generate About JSON
+
+on:
+  push:
+    branches: [ main ]
+  repository_dispatch:
+    types: [ update-about-json ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-about-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch repository metadata & generate about.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_FULL_NAME: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch || 'main' }}
+        run: |
+          mkdir -p public
+          gh api "repos/${REPO_FULL_NAME}" | jq '{
+            name: .name,
+            full_name: .full_name,
+            description: .description,
+            about_url: .html_url,
+            homepage_url: (if .homepage == "" then null else .homepage end),
+            topics: .topics,
+            visibility: .visibility,
+            default_branch: .default_branch,
+            license: (.license.spdx_id // .license.name // null),
+            links: {
+              repo: .html_url,
+              clone_https: .clone_url,
+              clone_ssh: .ssh_url,
+              issues: "\(.html_url)/issues",
+              releases: "\(.html_url)/releases",
+              raw_base: "https://raw.githubusercontent.com/\(.full_name)/\(.default_branch)",
+              pages: (if .has_pages then "https://\(.owner.login).github.io/\(.name)/" else null end)
+            },
+            updated_at: .updated_at,
+            generated_at: (now | todate)
+          }' > public/about.json
+          cat public/about.json
+
+      - name: Commit and push about.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/about.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update about.json metadata [skip ci]"
+            git push
+          else
+            echo "No changes to public/about.json"
+          fi
