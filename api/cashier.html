@@ -98,6 +98,7 @@
             <span style="display:flex; align-items:center; gap:8px;">
               <span class="cache-note" id="cacheNote"></span>
               <span id="productCount" style="font-size:12px; color:#6b7280;"></span>
+              <button class="btn-primary btn-sm" id="refreshProductsBtn">Muat Ulang</button>
             </span>
           </div>
           <div class="card-body">
@@ -248,8 +249,8 @@
       }
 
       function escapeHTML(s) {
-        return String(s).replace(/[&<>"']/g, function (c) {
-          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        return String(s).replace(/[&<>\"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' })[c];
         });
       }
 
@@ -921,6 +922,19 @@
       });
       clearCartBtn.addEventListener('click', resetCart);
       $('#syncBtn').addEventListener('click', syncPending);
+      $('#refreshProductsBtn').addEventListener('click', async function () {
+        refreshProductsBtn.disabled = true;
+        refreshProductsBtn.textContent = 'Memuat...';
+        try {
+          await loadProducts('');
+          showToast('Produk dimuat ulang dari server.', 'success');
+        } catch (e) {
+          showToast('Gagal memuat ulang produk: ' + e.message, 'error');
+        } finally {
+          refreshProductsBtn.disabled = false;
+          refreshProductsBtn.textContent = 'Muat Ulang';
+        }
+      });
       window.addEventListener('online', function () {
         setOnline(true);
         showToast('Online kembali. Menyinkronkan transaksi...', 'success');
