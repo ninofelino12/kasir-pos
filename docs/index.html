@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Repository & Tautan Publik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box (Pengganti alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-sm font-medium">
+      <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toastMessage">Tautan disalin!</span>
+    </div>
+  </div>
+
+  <!-- Navbar / Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="pageTitle" class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Katalog Repository Publik
+          </h1>
+          <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Memuat daftar menu & tautan dari About.json...
+          </p>
+        </div>
+      </div>
+
+      <!-- Kontrol Sumber & Refresh -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="refreshBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-sm font-medium transition shadow-sm">
+          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          <span>Muat Ulang</span>
+        </button>
+        <a id="rawSourceLink" href="https://raw.githubusercontent.com/ninofelino12/kasir-pos/refs/heads/main/docs/About.json" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition">
+          <span>JSON Raw</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Panel Input URL Kustom (Opsional) + Pencarian & Statistik -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <!-- Pencarian -->
+        <div class="lg:col-span-5 relative">
+          <label for="searchInput" class="sr-only">Cari repository atau deskripsi</label>
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Cari nama repo, deskripsi, atau topik..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+          />
+        </div>
+
+        <!-- Filter Topik -->
+        <div class="lg:col-span-3">
+          <label for="topicFilter" class="sr-only">Filter Topik</label>
+          <select
+            id="topicFilter"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+          >
+            <option value="">Semua Topik / Kategori</option>
+          </select>
+        </div>
+
+        <!-- Urutkan -->
+        <div class="lg:col-span-4 flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-2">
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm cursor-pointer select-none">
+            <input id="onlyWithWebsiteCheckbox" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Hanya yang ada Website</span>
+          </label>
+
+          <select
+            id="sortSelect"
+            class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+          >
+            <option value="default">Urutan Asli JSON</option>
+            <option value="updated">Terbaru Diperbarui</option>
+            <option value="name_asc">Nama (A - Z)</option>
+            <option value="name_desc">Nama (Z - A)</option>
+          </select>
+
+          <div class="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-semibold whitespace-nowrap">
+            <span id="repoCountBadge">0</span> Item
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Kustom URL Endpoint -->
+      <details class="group">
+        <summary class="cursor-pointer text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 select-none inline-flex items-center gap-1.5">
+          <span>Ganti URL sumber JSON</span>
+          <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
+        <form id="urlForm" class="mt-3 flex flex-col sm:flex-row gap-2">
+          <input
+            id="jsonUrlInput"
+            type="url"
+            required
+            value="https://raw.githubusercontent.com/ninofelino12/kasir-pos/refs/heads/main/docs/About.json"
+            class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs sm:text-sm font-medium transition">
+            Terapkan URL
+          </button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Status Loading -->
+    <div id="loadingState" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 animate-pulse">
+        <div class="h-5 bg-slate-200 dark:bg-slate-800 rounded-lg w-2/3"></div>
+        <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-lg w-full"></div>
+        <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-lg w-4/5"></div>
+        <div class="flex gap-2 pt-2">
+          <div class="h-9 bg-slate-200 dark:bg-slate-800 rounded-xl w-24"></div>
+          <div class="h-9 bg-slate-200 dark:bg-slate-800 rounded-xl w-24"></div>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 animate-pulse hidden md:block">
+        <div class="h-5 bg-slate-200 dark:bg-slate-800 rounded-lg w-1/2"></div>
+        <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-lg w-full"></div>
+        <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-lg w-3/4"></div>
+        <div class="flex gap-2 pt-2">
+          <div class="h-9 bg-slate-200 dark:bg-slate-800 rounded-xl w-24"></div>
+          <div class="h-9 bg-slate-200 dark:bg-slate-800 rounded-xl w-24"></div>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 animate-pulse hidden lg:block">
+        <div class="h-5 bg-slate-200 dark:bg-slate-800 rounded-lg w-3/5"></div>
+        <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-lg w-full"></div>
+        <div class="h-4 bg-slate-200 dark:bg-slate-800 rounded-lg w-2/3"></div>
+        <div class="flex gap-2 pt-2">
+          <div class="h-9 bg-slate-200 dark:bg-slate-800 rounded-xl w-24"></div>
+          <div class="h-9 bg-slate-200 dark:bg-slate-800 rounded-xl w-24"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Error -->
+    <div id="errorState" class="hidden bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-2xl p-6 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-900/60 text-rose-600 dark:text-rose-400 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        </svg>
+      </div>
+      <h2 class="text-base sm:text-lg font-semibold text-rose-800 dark:text-rose-300">Gagal Memuat Data About.json</h2>
+      <p id="errorMessage" class="text-sm text-rose-700 dark:text-rose-400 max-w-xl mx-auto">
+        Pastikan repository bersifat publik dan file docs/About.json sudah tersedia pada branch main.
+      </p>
+      <div class="pt-1">
+        <button id="retryBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium transition">
+          Coba Lagi
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Kosong (Filter tidak cocok) -->
+    <div id="emptyState" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center space-y-2">
+      <p class="text-base font-semibold text-slate-800 dark:text-slate-200">Tidak ada item yang cocok</p>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Coba ubah kata kunci pencarian atau pilih topik lain.</p>
+    </div>
+
+    <!-- Grid Daftar Menu / Repository -->
+    <section id="cardsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <span id="footerInfo">Terhubung ke GitHub Raw JSON</span>
+  </footer>
+
+  <script>
+    // URL default sesuai permintaan pengguna
+    const DEFAULT_JSON_URL = "https://raw.githubusercontent.com/ninofelino12/kasir-pos/refs/heads/main/docs/About.json";
+
+    // State aplikasi
+    let currentUrl = DEFAULT_JSON_URL;
+    let normalizedItems = [];
+    let toastTimer = null;
+
+    // Elemen DOM
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSubtitle = document.getElementById("pageSubtitle");
+    const rawSourceLink = document.getElementById("rawSourceLink");
+    const jsonUrlInput = document.getElementById("jsonUrlInput");
+    const urlForm = document.getElementById("urlForm");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const refreshIcon = document.getElementById("refreshIcon");
+    const retryBtn = document.getElementById("retryBtn");
+    const searchInput = document.getElementById("searchInput");
+    const topicFilter = document.getElementById("topicFilter");
+    const onlyWithWebsiteCheckbox = document.getElementById("onlyWithWebsiteCheckbox");
+    const sortSelect = document.getElementById("sortSelect");
+    const repoCountBadge = document.getElementById("repoCountBadge");
+    const loadingState = document.getElementById("loadingState");
+    const errorState = document.getElementById("errorState");
+    const errorMessage = document.getElementById("errorMessage");
+    const emptyState = document.getElementById("emptyState");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const footerInfo = document.getElementById("footerInfo");
+    const toast = document.getElementById("toast");
+    const toastMessage = document.getElementById("toastMessage");
+
+    /**
+     * Menampilkan notifikasi ringan (pengganti alert)
+     */
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 300);
+      }, 2400);
+    }
+
+    /**
+     * Menyalin teks ke clipboard menggunakan fallback execCommand agar aman di dalam iframe
+     */
+    function copyToClipboard(text, label = "Tautan") {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "absolute";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        if (ok) {
+          showToast(`${label} berhasil disalin!`);
+        } else {
+          showToast("Gagal menyalin teks.");
+        }
+      } catch (err) {
+        showToast("Tidak dapat menyalin ke clipboard.");
+      }
+    }
+
+    /**
+     * Escaping HTML sederhana untuk mencegah XSS saat merender teks dari JSON
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /**
+     * Memformat tanggal ISO menjadi format lokal Indonesia yang mudah dibaca
+     */
+    function formatDate(isoStr) {
+      if (!isoStr) return "-";
+      const date = new Date(isoStr);
+      if (Number.isNaN(date.getTime())) return isoStr;
+      return date.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+    }
+
+    /**
+     * Menormalisasi berbagai kemungkinan struktur About.json:
+     * 1) Format multi-repo: { owner, repositories: [...] }
+     * 2) Format array langsung: [ {...}, {...} ]
+     * 3) Format single-repo: { name, about_url, homepage_url, links: {...} }
+     * 4) Format menu/tautan kustom: { menus: [...] } atau { items: [...] } atau key-value link
+     */
+    function normalizePayload(data) {
+      let rawList = [];
+      let ownerName = "";
+      let generatedAt = "";
+
+      if (Array.isArray(data)) {
+        rawList = data;
+      } else if (data && typeof data === "object") {
+        ownerName = data.owner || data.username || (data.full_name ? data.full_name.split("/")[0] : "");
+        generatedAt = data.generated_at || data.updated_at || "";
+
+        if (Array.isArray(data.repositories)) {
+          rawList = data.repositories;
+        } else if (Array.isArray(data.repos)) {
+          rawList = data.repos;
+        } else if (Array.isArray(data.menus)) {
+          rawList = data.menus;
+        } else if (Array.isArray(data.items)) {
+          rawList = data.items;
+        } else if (data.name || data.about_url || data.html_url || data.links) {
+          rawList = [data];
+        } else {
+          // Fallback jika JSON berupa objek key: url
+          rawList = Object.entries(data)
+            .filter(([, val]) => typeof val === "string" && val.startsWith("http"))
+            .map(([key, url]) => ({
+              name: key,
+              description: "Tautan dari About.json",
+              about_url: url,
+            }));
+        }
+      }
+
+      const items = rawList.map((item, idx) => {
+        const linksObj = item.links && typeof item.links === "object" ? item.links : {};
+        const repoUrl = item.about_url || item.html_url || linksObj.repo || item.url || item.link || "";
+        const homepageUrl = item.homepage_url || item.homepage || linksObj.homepage || linksObj.demo || "";
+        const pagesUrl = linksObj.pages || item.pages_url || "";
+        const cloneHttps = linksObj.clone_https || item.clone_url || "";
+        const releasesUrl = linksObj.releases || "";
+        const issuesUrl = linksObj.issues || "";
+        const readmeRaw = linksObj.readme_raw || "";
+
+        // Kumpulkan tautan tambahan lain di dalam item.links
+        const extraLinks = Object.entries(linksObj)
+          .filter(([k, v]) => typeof v === "string" && v.startsWith("http") && !["repo", "clone_https", "pages", "releases", "issues", "readme_raw"].includes(k))
+          .map(([k, v]) => ({ label: k.replace(/_/g, " "), url: v }));
+
+        return {
+          index: idx,
+          name: item.name || item.title || `Item #${idx + 1}`,
+          fullName: item.full_name || item.name || "",
+          description: item.description || item.desc || "Tidak ada deskripsi pada bagian About.",
+          topics: Array.isArray(item.topics) ? item.topics : (Array.isArray(item.tags) ? item.tags : []),
+          license: item.license || "",
+          defaultBranch: item.default_branch || "main",
+          updatedAt: item.updated_at || item.pushed_at || "",
+          repoUrl,
+          homepageUrl,
+          pagesUrl,
+          cloneHttps,
+          releasesUrl,
+          issuesUrl,
+          readmeRaw,
+          extraLinks,
+        };
+      });
+
+      return { ownerName, generatedAt, items };
+    }
+
+    /**
+     * Mengisi dropdown filter topik secara dinamis dari seluruh item
+     */
+    function populateTopicOptions(items) {
+      const topicSet = new Set();
+      items.forEach((item) => {
+        item.topics.forEach((t) => {
+          if (t) topicSet.add(String(t));
+        });
+      });
+
+      const currentVal = topicFilter.value;
+      topicFilter.innerHTML = `<option value="">Semua Topik / Kategori (${topicSet.size})</option>`;
+
+      Array.from(topicSet)
+        .sort((a, b) => a.localeCompare(b))
+        .forEach((topic) => {
+          const opt = document.createElement("option");
+          opt.value = topic;
+          opt.textContent = `#${topic}`;
+          topicFilter.appendChild(opt);
+        });
+
+      if (topicSet.has(currentVal)) {
+        topicFilter.value = currentVal;
+      }
+    }
+
+    /**
+     * Merender daftar kartu menu/repository sesuai filter & urutan aktif
+     */
+    function renderCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedTopic = topicFilter.value;
+      const onlyWebsite = onlyWithWebsiteCheckbox.checked;
+      const sortMode = sortSelect.value;
+
+      let filtered = normalizedItems.filter((item) => {
+        const hasWebsite = Boolean((item.homepageUrl && item.homepageUrl.trim()) || (item.pagesUrl && item.pagesUrl.trim()));
+        if (onlyWebsite && !hasWebsite) return false;
+
+        const matchesTopic = !selectedTopic || item.topics.includes(selectedTopic);
+        if (!matchesTopic) return false;
+
+        if (!query) return true;
+        const haystack = [
+          item.name,
+          item.fullName,
+          item.description,
+          ...item.topics,
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return haystack.includes(query);
+      });
+
+      if (sortMode === "name_asc") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sortMode === "name_desc") {
+        filtered.sort((a, b) => b.name.localeCompare(a.name));
+      } else if (sortMode === "updated") {
+        filtered.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+      }
+
+      repoCountBadge.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        cardsGrid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      cardsGrid.classList.remove("hidden");
+
+      cardsGrid.innerHTML = filtered
+        .map((item) => {
+          const topicsHtml = item.topics.length
+            ? `<div class="flex flex-wrap gap-1.5 pt-1">
+                ${item.topics
+                  .map(
+                    (t) =>
+                      `<button type="button" data-topic="${escapeHtml(t)}" class="topic-pill px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/80 dark:hover:bg-indigo-900 dark:text-indigo-300 transition">#${escapeHtml(t)}</button>`
+                  )
+                  .join("")}
+              </div>`
+            : "";
+
+          const primaryWebUrl = item.homepageUrl || item.pagesUrl;
+
+          const extraLinksHtml = [
+            item.pagesUrl && item.homepageUrl
+              ? `<a href="${escapeHtml(item.pagesUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">GitHub Pages</a>`
+              : "",
+            item.releasesUrl
+              ? `<a href="${escapeHtml(item.releasesUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">Releases</a>`
+              : "",
+            item.issuesUrl
+              ? `<a href="${escapeHtml(item.issuesUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">Issues</a>`
+              : "",
+            item.readmeRaw
+              ? `<a href="${escapeHtml(item.readmeRaw)}" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">README Raw</a>`
+              : "",
+            ...item.extraLinks.map(
+              (lk) =>
+                `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 capitalize transition">${escapeHtml(lk.label)}</a>`
+            ),
+          ]
+            .filter(Boolean)
+            .join("");
+
+          return `
+            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate" title="${escapeHtml(item.name)}">
+                      ${escapeHtml(item.name)}
+                    </h2>
+                    ${
+                      item.fullName && item.fullName !== item.name
+                        ? `<p class="text-xs text-slate-400 truncate">${escapeHtml(item.fullName)}</p>`
+                        : ""
+                    }
+                  </div>
+                  ${
+                    item.license
+                      ? `<span class="shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${escapeHtml(item.license)}</span>`
+                      : ""
+                  }
+                </div>
+
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                  ${escapeHtml(item.description)}
+                </p>
+
+                ${topicsHtml}
+              </div>
+
+              <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <!-- Tombol Aksi Utama -->
+                <div class="flex flex-wrap items-center gap-2">
+                  ${
+                    item.repoUrl
+                      ? `<a href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[110px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs sm:text-sm font-medium transition">
+                          <span>Buka Repo</span>
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                          </svg>
+                        </a>`
+                      : ""
+                  }
+
+                  ${
+                    primaryWebUrl
+                      ? `<a href="${escapeHtml(primaryWebUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[110px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium transition">
+                          <span>Website / Demo</span>
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"></path>
+                          </svg>
+                        </a>`
+                      : ""
+                  }
+
+                  ${
+                    item.cloneHttps || item.repoUrl
+                      ? `<button type="button" data-copy="${escapeHtml(item.cloneHttps || item.repoUrl)}" data-label="${item.cloneHttps ? "URL Clone HTTPS" : "Tautan Repo"}" class="copy-btn p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Salin URL Clone / Repo">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                          </svg>
+                        </button>`
+                      : ""
+                  }
+                </div>
+
+                <!-- Tautan Sekunder -->
+                ${
+                  extraLinksHtml
+                    ? `<div class="flex flex-wrap gap-1.5">${extraLinksHtml}</div>`
+                    : ""
+                }
+
+                <!-- Metadata Bawah -->
+                <div class="flex items-center justify-between text-[11px] text-slate-400">
+                  <span>Branch: <strong class="font-medium text-slate-500 dark:text-slate-300">${escapeHtml(item.defaultBranch)}</strong></span>
+                  <span>Update: ${escapeHtml(formatDate(item.updatedAt))}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * Mengambil JSON dari GitHub Raw dengan cache-busting agar selalu segar
+     */
+    async function loadAboutJson(url) {
+      currentUrl = url;
+      rawSourceLink.href = url;
+      jsonUrlInput.value = url;
+
+      loadingState.classList.remove("hidden");
+      errorState.classList.add("hidden");
+      emptyState.classList.add("hidden");
+      cardsGrid.classList.add("hidden");
+      refreshIcon.classList.add("animate-spin");
+
+      try {
+        const cacheBuster = `${url.includes("?") ? "&" : "?"}t=${Date.now()}`;
+        const response = await fetch(`${url}${cacheBuster}`, {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} (${response.statusText || "Tidak ditemukan"})`);
+        }
+
+        const data = await response.json();
+        const { ownerName, generatedAt, items } = normalizePayload(data);
+
+        normalizedItems = items;
+        populateTopicOptions(items);
+
+        if (ownerName) {
+          pageTitle.textContent = `Menu Repository — ${ownerName}`;
+        } else {
+          pageTitle.textContent = "Katalog Repository Publik";
+        }
+
+        pageSubtitle.textContent = generatedAt
+          ? `Terakhir sinkron: ${formatDate(generatedAt)} • Menampilkan ${items.length} entri`
+          : `Berhasil memuat ${items.length} entri menu dari About.json`;
+
+        footerInfo.textContent = `Sumber: ${url}`;
+
+        loadingState.classList.add("hidden");
+        renderCards();
+      } catch (err) {
+        loadingState.classList.add("hidden");
+        cardsGrid.classList.add("hidden");
+        emptyState.classList.add("hidden");
+        errorState.classList.remove("hidden");
+        errorMessage.textContent = `Tidak dapat mengambil JSON dari "${url}". Detail: ${err.message}. Pastikan repository bersifat publik dan path file sesuai (huruf besar/kecil pada About.json berpengaruh).`;
+      } finally {
+        refreshIcon.classList.remove("animate-spin");
+      }
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", renderCards);
+    topicFilter.addEventListener("change", renderCards);
+    onlyWithWebsiteCheckbox.addEventListener("change", renderCards);
+    sortSelect.addEventListener("change", renderCards);
+
+    refreshBtn.addEventListener("click", () => loadAboutJson(currentUrl));
+    retryBtn.addEventListener("click", () => loadAboutJson(currentUrl));
+
+    urlForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nextUrl = jsonUrlInput.value.trim();
+      if (nextUrl) {
+        loadAboutJson(nextUrl);
+      }
+    });
+
+    // Delegasi klik pada grid (tombol salin & pill topik)
+    cardsGrid.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest(".copy-btn");
+      if (copyBtn) {
+        const textToCopy = copyBtn.getAttribute("data-copy");
+        const label = copyBtn.getAttribute("data-label") || "Tautan";
+        if (textToCopy) copyToClipboard(textToCopy, label);
+        return;
+      }
+
+      const topicPill = e.target.closest(".topic-pill");
+      if (topicPill) {
+        const topic = topicPill.getAttribute("data-topic") || "";
+        topicFilter.value = topicFilter.value === topic ? "" : topic;
+        renderCards();
+      }
+    });
+
+    // Jalankan saat halaman siap
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAboutJson(DEFAULT_JSON_URL);
+    });
+  </script>
+</body>
+</html>
