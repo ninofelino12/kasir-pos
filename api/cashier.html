@@ -947,6 +947,21 @@
       });
       amountPaid.addEventListener('input', updateSummary);
       checkoutBtn.addEventListener('click', checkout);
+      checkoutBtn.addEventListener('click', function () {
+        try {
+          var actx = new (window.AudioContext || window.webkitAudioContext)();
+          var osc = actx.createOscillator();
+          var gain = actx.createGain();
+          osc.type = 'square';
+          osc.frequency.value = 880;
+          gain.gain.value = 0.15;
+          osc.connect(gain);
+          gain.connect(actx.destination);
+          gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.12);
+          osc.start(actx.currentTime);
+          osc.stop(actx.currentTime + 0.12);
+        } catch (e) { /* suara tidak dijalankan */ }
+      });
       $('#discountInput').addEventListener('input', function () {
         window._discount = parseFloat(this.value) || 0;
         updateSummary();
