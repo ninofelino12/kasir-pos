@@ -77,6 +77,23 @@
     .pending-item .meta { color: #6b7280; font-size: 12px; }
     .pending-item .err { color: #ef4444; font-size: 12px; margin-top: 2px; }
     .pending-empty { color: #6b7280; font-size: 13px; }
+    .search-extras { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+    .search-extras button { flex: 0 0 auto; }
+    .ico { width: 22px; height: 22px; display: inline-block; vertical-align: middle; }
+    .ico-qr { background: #3b82f6; color: #fff; border-radius: 6px; font-size: 14px; line-height: 22px; text-align: center; }
+    .struk { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; margin-top: 14px; }
+    .struk-head { padding: 10px 14px; border-bottom: 1px solid #e5e7eb; font-weight: 600; font-size: 14px; background: #f9fafb; display: flex; justify-content: space-between; align-items: center; }
+    .struk-body { padding: 12px 14px; max-width: 420px; }
+    .struk-item { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; border-bottom: 1px dashed #e5e7eb; }
+    .struk-item:last-child { border-bottom: none; }
+    .struk-item .lbl { color: #6b7280; }
+    .struk-item .val { font-variant-numeric: tabular-nums; text-align: right; }
+    .struk-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; border-top: 1px solid #e5e7eb; margin-top: 6px; padding-top: 6px; }
+    .struk-foot { padding: 8px 14px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; background: #f9fafb; }
+    .struk-empty { color: #6b7280; padding: 24px 0; text-align: center; font-size: 14px; }
+    .struk-hidden { display: none; }
+    .btn-ghost { background: transparent; color: #1f2937; border: 1px solid #d1d5db; }
+    .btn-ghost:hover { background: #f3f4f6; }
   </style>
 </head>
 <body>
@@ -106,8 +123,16 @@
               <div class="search-row">
                 <input type="text" id="barcodeInput" placeholder="Scan barcode atau ketik SKU / nama..." autocomplete="off">
                 <button class="btn-primary" id="searchBtn">Cari</button>
+                <button class="btn-secondary btn-sm" id="qrScanBtn" title="Buka kamera untuk scan QR / barcode">
+                  <span class="ico ico-qr">&#128247;</span>
+                </button>
               </div>
               <div class="hint">Tekan <kbd>Enter</kbd> atau <kbd>Space</kbd> untuk search. Kosongkan dan tekan <kbd>Enter</kbd> lagi untuk daftar semua produk.</div>
+              <div class="search-extras">
+                <span class="cache-note" id="cacheNote"></span>
+                <span id="productCount" style="font-size:12px; color:#6b7280;"></span>
+                <button class="btn-primary btn-sm" id="refreshProductsBtn">Muat Ulang</button>
+              </div>
             </div>
             <div class="table-wrap">
               <table id="productTable">
@@ -141,6 +166,17 @@
           <div class="summary-row" id="taxRow" style="display:none;"><span>Pajak (Rp)</span><input type="number" id="taxInput" value="0" min="0" step="0.01" style="width:100px;text-align:right;"></div>
           <div class="summary-row total"><span>Total</span><span id="totalVal">0</span></div>
           <div class="summary-row" id="changeRow" style="display:none;"><span>Kembali</span><span class="change-badge" id="changeVal">0</span></div>
+        </div>
+
+        <div class="struk struk-hidden" id="strukBox">
+          <div class="struk-head">
+            <span>Struk <span id="strukInvoice"></span></span>
+            <button class="btn-ghost btn-sm" id="printStrukBtn">Cetak</button>
+          </div>
+          <div class="struk-body" id="strukBody">
+            <div class="struk-empty">Belum ada struk.</div>
+          </div>
+          <div class="struk-foot" id="strukFoot"></div>
         </div>
       </div>
 
@@ -238,6 +274,12 @@
       const clearCartBtn = $('#clearCartBtn');
       const invoiceBadge = $('#invoiceBadge');
       const toastEl = $('#toast');
+      const qrScanBtn = $('#qrScanBtn');
+      const strukBox = $('#strukBox');
+      const strukInvoice = $('#strukInvoice');
+      const strukBody = $('#strukBody');
+      const strukFoot = $('#strukFoot');
+      const printStrukBtn = $('#printStrukBtn');
 
       let toastTimer = null;
 
@@ -349,6 +391,75 @@
         var text = $('#netText');
         if (text) text.textContent = isOnline ? 'Online' : 'Offline';
         if (!isOnline) invoiceBadge.textContent = 'INV offline';
+      }
+
+      function buildStrukHTML(snap, invoiceNo, printedAt) {
+        var items = snap.items || [];
+        var rows = items.map(function (it) {
+          return '<div class="struk-item">' +
+            '<span class="lbl">' + escapeHTML(it.name) + ' x' + it.quantity + '</span>' +
+            '<span class="val">' + formatMoney(it.price * it.quantity) + '</span>' +
+            '</div>';
+        }).join('');
+        var customerLine = snap.customer ? '<table><tr><td class="lbl">Pelanggan</td><td class="val">' + escapeHTML(snap.customer) + '</td></tr></table>' : '';
+        var paymentLine = '<table><tr><td class="lbl">Pembayaran</td><td class="val">' + escapeHTML(snap.payment_method || '-') + '</td></tr></table>';
+        return '<div class="struk-inner">' +
+          '<div style="font-weight:700;font-size:15px;margin-bottom:4px;">KASIR POS</div>' +
+          '<div style="font-size:12px;color:#6b7280;">' + escapeHTML(invoiceNo) + '</div>' +
+          (customerLine ? customerLine : '') +
+          '<div style="margin-top:6px;">' + rows + '</div>' +
+          '<div class="struk-total"><span>Total</span><span>' + formatMoney(snap.total) + '</span></div>' +
+          '<div style="font-size:12px;color:#6b7280;margin-top:4px;">' + paymentLine + '</div>' +
+          '<div style="font-size:11px;color:#9ca3af;margin-top:6px;">' + escapeHTML(printedAt) + '</div>' +
+          '</div>';
+      }
+
+      function showStruk(snap, invoiceNo) {
+        var now = new Date();
+        var printedAt = now.toLocaleString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        strukInvoice.textContent = invoiceNo;
+        strukBody.innerHTML = buildStrukHTML(snap, invoiceNo, printedAt);
+        strukFoot.textContent = 'Cetak ke printer serial atau simpan sebagai struk.';
+        strukBox.classList.remove('struk-hidden');
+        strukBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function printToSerial(text) {
+        if (navigator.serial) {
+          navigator.serial.requestPort().then(function (port) {
+            return port.open({ baudRate: 9600 }).then(function () {
+              var writer = port.writable.getWriter();
+              var buf = new TextEncoder().encode(text);
+              return writer.write(buf).then(function () { writer.releaseLock(); }).catch(function () { writer.releaseLock(); });
+            }).catch(function () { showToast('Gagal membuka port serial.', 'error'); });
+          }).catch(function () { showToast('Port serial ditolak.', 'error'); });
+          return;
+        }
+        showToast('Browser tidak mendukung Web Serial. Cetak pakai aksi manual.', 'error');
+      }
+
+      function renderStrukForSerial(snap, invoiceNo) {
+        var lines = [];
+        lines.push('================================');
+        lines.push('       KASIR POS');
+        lines.push('================================');
+        lines.push('Nota : ' + invoiceNo);
+        var items = snap.items || [];
+        items.forEach(function (it) {
+          var qtyPadded = String(it.quantity).padStart(3, ' ');
+          var pricePadded = String(formatMoneyPlain(it.price)).padStart(8, ' ');
+          var subPadded = String(formatMoneyPlain(it.price * it.quantity)).padStart(8, ' ');
+          lines.push(it.name.substring(0, 24).padEnd(24) + qtyPadded + pricePadded + subPadded);
+        });
+        lines.push('--------------------------------');
+        lines.push('Total           ' + formatMoneyPlain(snap.total));
+        lines.push('--------------------------------');
+        lines.push('Pelanggan: ' + (snap.customer || '-'));
+        lines.push('Pembayaran: ' + (snap.payment_method || '-'));
+        lines.push('');
+        lines.push(new Date().toLocaleString('id-ID'));
+        lines.push('================================');
+        return lines.join('\n');
       }
 
       function renderPending() {
@@ -868,6 +979,7 @@
             return;
           }
           showToast('Selesai: ' + data.invoice_number + ' \u2014 ' + formatMoney(total), 'success');
+          showStruk(snapshot, data.invoice_number);
           resetCart();
           await refreshInvoice();
         } catch (e) {
@@ -946,6 +1058,10 @@
         showToast('Koneksi terputus. Mode offline aktif.', 'error');
       });
       amountPaid.addEventListener('input', updateSummary);
+      if (qrScanBtn) qrScanBtn.disabled = false;
+      barcodeInput.addEventListener('input', function () {
+        if (qrScanBtn) qrScanBtn.disabled = barcodeInput.value.trim().length > 0;
+      });
       checkoutBtn.addEventListener('click', checkout);
       checkoutBtn.addEventListener('click', function () {
         try {
@@ -969,6 +1085,97 @@
       $('#taxInput').addEventListener('input', function () {
         window._tax = parseFloat(this.value) || 0;
         updateSummary();
+      });
+      qrScanBtn.addEventListener('click', function () {
+        if (!window.QRCodeDecoder) {
+          showToast('QR code scanner belum siap.', 'error');
+          return;
+        }
+        var video = document.createElement('video');
+        video.setAttribute('playsinline', '');
+        var canvas = document.createElement('canvas');
+        var ctx = canvas.getContext('2d');
+        var stream = null;
+        var tracker = null;
+        var frameId = null;
+        var closed = false;
+        function cleanup() {
+          if (frameId) { cancelAnimationFrame(frameId); frameId = null; }
+          if (tracker) { tracker.stop(); tracker = null; }
+          if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+          video.remove();
+        }
+        function startScan() {
+          if (closed) return;
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (s) {
+              stream = s;
+              video.srcObject = s;
+              video.play().then(function () {
+                canvas.width = video.videoWidth || 640;
+                canvas.height = video.videoHeight || 480;
+                tracker = window.QRCodeDecoder.createTracker();
+                tracker.onDetected = function (decodedText) {
+                  if (closed) return;
+                  cleanup();
+                  barcodeInput.value = decodedText;
+                  showToast('QR ditemukan: ' + decodedText, 'success');
+                  searchBarcodeOrSKU(decodedText);
+                };
+                function scanLoop() {
+                  if (closed) return;
+                  if (video.readyState >= 2) {
+                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                    try {
+                      tracker.decode(canvas.getContext('2d'));
+                    } catch (e) { /* belum siap */ }
+                  }
+                  frameId = requestAnimationFrame(scanLoop);
+                }
+                scanLoop();
+              }).catch(function () { showToast('Kamera gagal diputar.', 'error'); });
+            }).catch(function (e) {
+              showToast('Kamera tidak diizinkan: ' + e.message, 'error');
+            });
+          } else {
+            showToast('Browser tidak mendukung kamera.', 'error');
+          }
+        }
+        var overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:pointer;';
+        var box = document.createElement('div');
+        box.style.cssText = 'background:#fff;border-radius:12px;padding:18px 20px;max-width:380px;text-align:center;';
+        var title = document.createElement('div');
+        title.style.cssText = 'font-weight:600;font-size:15px;margin-bottom:4px;';
+        title.textContent = 'Scan QR / Barcode';
+        var sub = document.createElement('div');
+        sub.style.cssText = 'font-size:13px;color:#6b7280;margin-bottom:14px;';
+        sub.textContent = 'Arahkan kamera ke kode. Scan jenis ini bisa jadi terbatas pada perangkat tertentu.';
+        var preview = document.createElement('div');
+        preview.style.cssText = 'background:#000;border-radius:8px;overflow:hidden;aspect-ratio:4/3;width:100%;position:relative;';
+        preview.appendChild(video);
+        var hint = document.createElement('div');
+        hint.style.cssText = 'font-size:12px;color:#6b7280;margin-top:10px;';
+        hint.textContent = 'Tap di luar kotak untuk berhenti.';
+        box.appendChild(title);
+        box.appendChild(sub);
+        box.appendChild(preview);
+        box.appendChild(hint);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+        overlay.addEventListener('click', function () {
+          closed = true;
+          cleanup();
+          overlay.remove();
+        });
+        startScan();
+      });
+      printStrukBtn.addEventListener('click', function () {
+        var invoiceNo = strukInvoice.textContent || ''
+        var inner = strukBody.querySelector('.struk-inner');
+        var text = inner ? inner.innerText : '';
+        if (!text) { showToast('Struk kosong.', 'error'); return; }
+        printToSerial(text);
       });
 
       // Init
