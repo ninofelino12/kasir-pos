@@ -1,0 +1,22 @@
+{
+  "name": "kasir-pos",
+  "full_name": "ninofelino12/kasir-pos",
+  "description": null,
+  "about_url": "https://github.com/ninofelino12/kasir-pos",
+  "homepage_url": "https://kasir-pos-drab.vercel.app",
+  "topics": [],
+  "visibility": "public",
+  "default_branch": "main",
+  "license": null,
+  "links": {
+    "repo": "https://github.com/ninofelino12/kasir-pos",
+    "clone_https": "https://github.com/ninofelino12/kasir-pos.git",
+    "clone_ssh": "git@github.com:ninofelino12/kasir-pos.git",
+    "issues": "https://github.com/ninofelino12/kasir-pos/issues",
+    "releases": "https://github.com/ninofelino12/kasir-pos/releases",
+    "raw_base": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main",
+    "pages": null
+  },
+  "updated_at": "2026-11-30T23:42:09Z",
+  "generated_at": "2026-12-01T12:26:17Z"
+}
