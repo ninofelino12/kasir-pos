@@ -1,8 +1,31 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 50,
-  "generated_at": "2026-12-06T23:50:27Z",
+  "total_repos": 51,
+  "generated_at": "2026-12-07T05:46:36Z",
   "repositories": [
+    {
+      "name": "fel-favorite",
+      "full_name": "ninofelino12/fel-favorite",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/fel-favorite",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/fel-favorite",
+        "clone_https": "https://github.com/ninofelino12/fel-favorite.git",
+        "clone_ssh": "git@github.com:ninofelino12/fel-favorite.git",
+        "issues": "https://github.com/ninofelino12/fel-favorite/issues",
+        "releases": "https://github.com/ninofelino12/fel-favorite/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/fel-favorite/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/fel-favorite/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-07T00:02:22Z",
+      "updated_at": "2026-12-07T01:14:47Z"
+    },
     {
       "name": "mygrok",
       "full_name": "ninofelino12/mygrok",
@@ -138,7 +161,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-06T15:03:52Z",
+      "pushed_at": "2026-12-06T23:50:28Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
