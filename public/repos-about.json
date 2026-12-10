@@ -1,8 +1,54 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 52,
-  "generated_at": "2026-12-10T02:10:44Z",
+  "total_repos": 54,
+  "generated_at": "2026-12-10T21:50:29Z",
   "repositories": [
+    {
+      "name": "sql-felino",
+      "full_name": "ninofelino12/sql-felino",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/sql-felino",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/sql-felino",
+        "clone_https": "https://github.com/ninofelino12/sql-felino.git",
+        "clone_ssh": "git@github.com:ninofelino12/sql-felino.git",
+        "issues": "https://github.com/ninofelino12/sql-felino/issues",
+        "releases": "https://github.com/ninofelino12/sql-felino/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/sql-felino/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/sql-felino/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-10T14:08:24Z",
+      "updated_at": "2026-12-10T14:08:28Z"
+    },
+    {
+      "name": "sqlbuilder",
+      "full_name": "ninofelino12/sqlbuilder",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/sqlbuilder",
+      "homepage_url": "https://sqlbuilder-wine.vercel.app",
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/sqlbuilder",
+        "clone_https": "https://github.com/ninofelino12/sqlbuilder.git",
+        "clone_ssh": "git@github.com:ninofelino12/sqlbuilder.git",
+        "issues": "https://github.com/ninofelino12/sqlbuilder/issues",
+        "releases": "https://github.com/ninofelino12/sqlbuilder/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/sqlbuilder/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/sqlbuilder/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-10T16:18:02Z",
+      "updated_at": "2026-12-10T12:14:02Z"
+    },
     {
       "name": "kucingoren",
       "full_name": "ninofelino12/kucingoren",
@@ -184,7 +230,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-09T09:06:30Z",
+      "pushed_at": "2026-12-10T02:10:45Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
