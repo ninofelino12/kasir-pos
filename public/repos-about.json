@@ -1,8 +1,54 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 54,
-  "generated_at": "2026-12-11T13:15:44Z",
+  "total_repos": 56,
+  "generated_at": "2026-12-12T09:04:33Z",
   "repositories": [
+    {
+      "name": "unkernel",
+      "full_name": "ninofelino12/unkernel",
+      "description": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
+      "about_url": "https://github.com/ninofelino12/unkernel",
+      "homepage_url": "https://unkernel.dev",
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": "GPL-2.0",
+      "links": {
+        "repo": "https://github.com/ninofelino12/unkernel",
+        "clone_https": "https://github.com/ninofelino12/unkernel.git",
+        "clone_ssh": "git@github.com:ninofelino12/unkernel.git",
+        "issues": "https://github.com/ninofelino12/unkernel/issues",
+        "releases": "https://github.com/ninofelino12/unkernel/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/unkernel/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/unkernel/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-11T10:33:09Z",
+      "updated_at": "2026-12-12T02:03:27Z"
+    },
+    {
+      "name": "nino-cli",
+      "full_name": "ninofelino12/nino-cli",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/nino-cli",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/nino-cli",
+        "clone_https": "https://github.com/ninofelino12/nino-cli.git",
+        "clone_ssh": "git@github.com:ninofelino12/nino-cli.git",
+        "issues": "https://github.com/ninofelino12/nino-cli/issues",
+        "releases": "https://github.com/ninofelino12/nino-cli/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/nino-cli/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/nino-cli/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-12T00:35:52Z",
+      "updated_at": "2026-12-12T00:35:50Z"
+    },
     {
       "name": "sql-felino",
       "full_name": "ninofelino12/sql-felino",
@@ -230,7 +276,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-10T21:50:30Z",
+      "pushed_at": "2026-12-11T13:15:45Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
