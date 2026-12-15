@@ -1,8 +1,31 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 57,
-  "generated_at": "2026-12-14T11:59:55Z",
+  "total_repos": 58,
+  "generated_at": "2026-12-15T09:57:27Z",
   "repositories": [
+    {
+      "name": "fire-mobile",
+      "full_name": "ninofelino12/fire-mobile",
+      "description": "Firestore Viewer Go app with desktop grid view, mobile reports page, and Vercel config",
+      "about_url": "https://github.com/ninofelino12/fire-mobile",
+      "homepage_url": "https://fire-mobile-psi.vercel.app",
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/fire-mobile",
+        "clone_https": "https://github.com/ninofelino12/fire-mobile.git",
+        "clone_ssh": "git@github.com:ninofelino12/fire-mobile.git",
+        "issues": "https://github.com/ninofelino12/fire-mobile/issues",
+        "releases": "https://github.com/ninofelino12/fire-mobile/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/fire-mobile/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/fire-mobile/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-15T08:30:14Z",
+      "updated_at": "2026-12-15T07:02:54Z"
+    },
     {
       "name": "felino-kernel",
       "full_name": "ninofelino12/felino-kernel",
@@ -299,7 +322,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-13T20:46:45Z",
+      "pushed_at": "2026-12-14T11:59:57Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
