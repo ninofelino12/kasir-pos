@@ -1,8 +1,54 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 61,
-  "generated_at": "2026-12-17T12:14:37Z",
+  "total_repos": 63,
+  "generated_at": "2026-12-17T21:43:06Z",
   "repositories": [
+    {
+      "name": "web-alat-berat",
+      "full_name": "ninofelino12/web-alat-berat",
+      "description": "Sistem penyewaan alat berat, maintenance, dan monitoring (Go serverless Vercel)",
+      "about_url": "https://github.com/ninofelino12/web-alat-berat",
+      "homepage_url": "https://wrb-alatberat.vercel.app",
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/web-alat-berat",
+        "clone_https": "https://github.com/ninofelino12/web-alat-berat.git",
+        "clone_ssh": "git@github.com:ninofelino12/web-alat-berat.git",
+        "issues": "https://github.com/ninofelino12/web-alat-berat/issues",
+        "releases": "https://github.com/ninofelino12/web-alat-berat/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/web-alat-berat/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/web-alat-berat/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-17T14:52:30Z",
+      "updated_at": "2026-12-17T14:50:30Z"
+    },
+    {
+      "name": "web-yolo",
+      "full_name": "ninofelino12/web-yolo",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/web-yolo",
+      "homepage_url": "https://web-yolo.vercel.app",
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/web-yolo",
+        "clone_https": "https://github.com/ninofelino12/web-yolo.git",
+        "clone_ssh": "git@github.com:ninofelino12/web-yolo.git",
+        "issues": "https://github.com/ninofelino12/web-yolo/issues",
+        "releases": "https://github.com/ninofelino12/web-yolo/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/web-yolo/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/web-yolo/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-17T14:17:53Z",
+      "updated_at": "2026-12-17T14:03:31Z"
+    },
     {
       "name": "nino-pos",
       "full_name": "ninofelino12/nino-pos",
@@ -23,7 +69,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/nino-pos/main/README.md",
         "pages": null
       },
-      "pushed_at": "2026-12-17T11:35:30Z",
+      "pushed_at": "2026-12-17T12:53:21Z",
       "updated_at": "2026-12-17T11:36:09Z"
     },
     {
@@ -391,7 +437,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-17T04:19:39Z",
+      "pushed_at": "2026-12-17T12:14:38Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
