@@ -1,8 +1,31 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 63,
-  "generated_at": "2026-12-18T03:39:11Z",
+  "total_repos": 64,
+  "generated_at": "2026-12-18T11:53:12Z",
   "repositories": [
+    {
+      "name": "web-perumahan",
+      "full_name": "ninofelino12/web-perumahan",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/web-perumahan",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/web-perumahan",
+        "clone_https": "https://github.com/ninofelino12/web-perumahan.git",
+        "clone_ssh": "git@github.com:ninofelino12/web-perumahan.git",
+        "issues": "https://github.com/ninofelino12/web-perumahan/issues",
+        "releases": "https://github.com/ninofelino12/web-perumahan/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/web-perumahan/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/web-perumahan/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-18T06:43:16Z",
+      "updated_at": "2026-12-18T06:43:20Z"
+    },
     {
       "name": "web-alat-berat",
       "full_name": "ninofelino12/web-alat-berat",
@@ -437,7 +460,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-17T21:43:07Z",
+      "pushed_at": "2026-12-18T03:39:13Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
