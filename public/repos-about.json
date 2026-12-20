@@ -1,8 +1,77 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 67,
-  "generated_at": "2026-12-20T03:16:56Z",
+  "total_repos": 70,
+  "generated_at": "2026-12-20T11:29:38Z",
   "repositories": [
+    {
+      "name": "ninofelino12-felino-chat-archive",
+      "full_name": "ninofelino12/ninofelino12-felino-chat-archive",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive",
+        "clone_https": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive.git",
+        "clone_ssh": "git@github.com:ninofelino12/ninofelino12-felino-chat-archive.git",
+        "issues": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive/issues",
+        "releases": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/ninofelino12-felino-chat-archive/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/ninofelino12-felino-chat-archive/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-20T10:32:38Z",
+      "updated_at": "2026-12-20T10:32:38Z"
+    },
+    {
+      "name": "gemini-felino-go",
+      "full_name": "ninofelino12/gemini-felino-go",
+      "description": "OpenRouter chat CLI in Go (gemini-cli-golang)",
+      "about_url": "https://github.com/ninofelino12/gemini-felino-go",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/gemini-felino-go",
+        "clone_https": "https://github.com/ninofelino12/gemini-felino-go.git",
+        "clone_ssh": "git@github.com:ninofelino12/gemini-felino-go.git",
+        "issues": "https://github.com/ninofelino12/gemini-felino-go/issues",
+        "releases": "https://github.com/ninofelino12/gemini-felino-go/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/gemini-felino-go/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/gemini-felino-go/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-20T09:26:54Z",
+      "updated_at": "2026-12-20T09:26:54Z"
+    },
+    {
+      "name": "gemini-cli",
+      "full_name": "ninofelino12/gemini-cli",
+      "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+      "about_url": "https://github.com/ninofelino12/gemini-cli",
+      "homepage_url": "https://geminicli.com",
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "links": {
+        "repo": "https://github.com/ninofelino12/gemini-cli",
+        "clone_https": "https://github.com/ninofelino12/gemini-cli.git",
+        "clone_ssh": "git@github.com:ninofelino12/gemini-cli.git",
+        "issues": "https://github.com/ninofelino12/gemini-cli/issues",
+        "releases": "https://github.com/ninofelino12/gemini-cli/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/gemini-cli/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/gemini-cli/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-20T01:11:18Z",
+      "updated_at": "2026-12-20T03:27:43Z"
+    },
     {
       "name": "devtool",
       "full_name": "ninofelino12/devtool",
@@ -529,7 +598,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-19T20:48:30Z",
+      "pushed_at": "2026-12-20T03:16:57Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
