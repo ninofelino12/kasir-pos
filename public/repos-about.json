@@ -1,8 +1,31 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 70,
-  "generated_at": "2026-12-21T03:39:20Z",
+  "total_repos": 71,
+  "generated_at": "2026-12-21T14:00:03Z",
   "repositories": [
+    {
+      "name": "free-for-dev",
+      "full_name": "ninofelino12/free-for-dev",
+      "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev",
+      "about_url": "https://github.com/ninofelino12/free-for-dev",
+      "homepage_url": "https://free-for.dev/",
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "master",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/free-for-dev",
+        "clone_https": "https://github.com/ninofelino12/free-for-dev.git",
+        "clone_ssh": "git@github.com:ninofelino12/free-for-dev.git",
+        "issues": "https://github.com/ninofelino12/free-for-dev/issues",
+        "releases": "https://github.com/ninofelino12/free-for-dev/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/free-for-dev/master",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/free-for-dev/master/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-20T20:09:13Z",
+      "updated_at": "2026-12-21T04:33:30Z"
+    },
     {
       "name": "ninofelino12-felino-chat-archive",
       "full_name": "ninofelino12/ninofelino12-felino-chat-archive",
@@ -598,7 +621,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-20T20:59:47Z",
+      "pushed_at": "2026-12-21T03:39:21Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
