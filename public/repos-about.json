@@ -1,8 +1,31 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 70,
-  "generated_at": "2026-12-23T22:29:38Z",
+  "total_repos": 71,
+  "generated_at": "2026-12-24T04:35:55Z",
   "repositories": [
+    {
+      "name": "prd-fel",
+      "full_name": "ninofelino12/prd-fel",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/prd-fel",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/prd-fel",
+        "clone_https": "https://github.com/ninofelino12/prd-fel.git",
+        "clone_ssh": "git@github.com:ninofelino12/prd-fel.git",
+        "issues": "https://github.com/ninofelino12/prd-fel/issues",
+        "releases": "https://github.com/ninofelino12/prd-fel/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/prd-fel/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/prd-fel/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-24T02:40:47Z",
+      "updated_at": "2026-12-24T02:27:18Z"
+    },
     {
       "name": "felino-rust",
       "full_name": "ninofelino12/felino-rust",
@@ -667,7 +690,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-23T12:58:44Z",
+      "pushed_at": "2026-12-23T22:29:39Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
