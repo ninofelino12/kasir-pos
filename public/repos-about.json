@@ -1,8 +1,77 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 71,
-  "generated_at": "2026-12-24T22:25:35Z",
+  "total_repos": 74,
+  "generated_at": "2026-12-25T04:15:55Z",
   "repositories": [
+    {
+      "name": "streamlit",
+      "full_name": "ninofelino12/streamlit",
+      "description": "YOLO Inventory - Streamlit app",
+      "about_url": "https://github.com/ninofelino12/streamlit",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/streamlit",
+        "clone_https": "https://github.com/ninofelino12/streamlit.git",
+        "clone_ssh": "git@github.com:ninofelino12/streamlit.git",
+        "issues": "https://github.com/ninofelino12/streamlit/issues",
+        "releases": "https://github.com/ninofelino12/streamlit/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/streamlit/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/streamlit/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-25T04:04:54Z",
+      "updated_at": "2026-12-25T04:04:58Z"
+    },
+    {
+      "name": "yolo-inventory",
+      "full_name": "ninofelino12/yolo-inventory",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/yolo-inventory",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/yolo-inventory",
+        "clone_https": "https://github.com/ninofelino12/yolo-inventory.git",
+        "clone_ssh": "git@github.com:ninofelino12/yolo-inventory.git",
+        "issues": "https://github.com/ninofelino12/yolo-inventory/issues",
+        "releases": "https://github.com/ninofelino12/yolo-inventory/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/yolo-inventory/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/yolo-inventory/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-25T02:02:03Z",
+      "updated_at": "2026-12-25T02:02:11Z"
+    },
+    {
+      "name": "pyapp-standalone",
+      "full_name": "ninofelino12/pyapp-standalone",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/pyapp-standalone",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/pyapp-standalone",
+        "clone_https": "https://github.com/ninofelino12/pyapp-standalone.git",
+        "clone_ssh": "git@github.com:ninofelino12/pyapp-standalone.git",
+        "issues": "https://github.com/ninofelino12/pyapp-standalone/issues",
+        "releases": "https://github.com/ninofelino12/pyapp-standalone/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/pyapp-standalone/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/pyapp-standalone/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-25T01:45:55Z",
+      "updated_at": "2026-12-25T00:32:42Z"
+    },
     {
       "name": "prd-fel",
       "full_name": "ninofelino12/prd-fel",
@@ -690,7 +759,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-24T13:05:21Z",
+      "pushed_at": "2026-12-24T22:25:36Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
