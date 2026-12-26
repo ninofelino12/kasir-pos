@@ -1,7 +1,7 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 77,
-  "generated_at": "2026-12-26T12:17:25Z",
+  "total_repos": 75,
+  "generated_at": "2026-12-26T21:18:00Z",
   "repositories": [
     {
       "name": "felino_project",
@@ -464,29 +464,6 @@
       "updated_at": "2026-12-17T11:36:09Z"
     },
     {
-      "name": "fel-go",
-      "full_name": "ninofelino12/fel-go",
-      "description": "Tutorial: membuat modul Go dan program CLI dengan subcommand dan flag, dipakai lewat Go CLI",
-      "about_url": "https://github.com/ninofelino12/fel-go",
-      "homepage_url": null,
-      "topics": [],
-      "visibility": "public",
-      "default_branch": "main",
-      "license": "MIT",
-      "links": {
-        "repo": "https://github.com/ninofelino12/fel-go",
-        "clone_https": "https://github.com/ninofelino12/fel-go.git",
-        "clone_ssh": "git@github.com:ninofelino12/fel-go.git",
-        "issues": "https://github.com/ninofelino12/fel-go/issues",
-        "releases": "https://github.com/ninofelino12/fel-go/releases",
-        "raw_base": "https://raw.githubusercontent.com/ninofelino12/fel-go/main",
-        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/fel-go/main/README.md",
-        "pages": null
-      },
-      "pushed_at": "2026-12-17T09:11:28Z",
-      "updated_at": "2026-12-16T10:26:52Z"
-    },
-    {
       "name": "CLI-Anything",
       "full_name": "ninofelino12/CLI-Anything",
       "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
@@ -828,7 +805,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-26T04:14:19Z",
+      "pushed_at": "2026-12-26T12:17:27Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
@@ -922,29 +899,6 @@
       },
       "pushed_at": "2026-11-12T08:50:27Z",
       "updated_at": "2026-11-23T07:17:02Z"
-    },
-    {
-      "name": "esp-webserial-flasher",
-      "full_name": "ninofelino12/esp-webserial-flasher",
-      "description": null,
-      "about_url": "https://github.com/ninofelino12/esp-webserial-flasher",
-      "homepage_url": null,
-      "topics": [],
-      "visibility": "public",
-      "default_branch": "main",
-      "license": null,
-      "links": {
-        "repo": "https://github.com/ninofelino12/esp-webserial-flasher",
-        "clone_https": "https://github.com/ninofelino12/esp-webserial-flasher.git",
-        "clone_ssh": "git@github.com:ninofelino12/esp-webserial-flasher.git",
-        "issues": "https://github.com/ninofelino12/esp-webserial-flasher/issues",
-        "releases": "https://github.com/ninofelino12/esp-webserial-flasher/releases",
-        "raw_base": "https://raw.githubusercontent.com/ninofelino12/esp-webserial-flasher/main",
-        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/esp-webserial-flasher/main/README.md",
-        "pages": "https://ninofelino12.github.io/esp-webserial-flasher/"
-      },
-      "pushed_at": "2026-11-23T02:22:47Z",
-      "updated_at": "2026-11-23T02:07:16Z"
     },
     {
       "name": "ESP-8266",
