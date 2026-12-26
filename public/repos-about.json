@@ -1,8 +1,31 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 75,
-  "generated_at": "2026-12-25T22:23:42Z",
+  "total_repos": 76,
+  "generated_at": "2026-12-26T04:14:18Z",
   "repositories": [
+    {
+      "name": "yolo-photo",
+      "full_name": "ninofelino12/yolo-photo",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/yolo-photo",
+      "homepage_url": "https://yolo-photo.vercel.app",
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/yolo-photo",
+        "clone_https": "https://github.com/ninofelino12/yolo-photo.git",
+        "clone_ssh": "git@github.com:ninofelino12/yolo-photo.git",
+        "issues": "https://github.com/ninofelino12/yolo-photo/issues",
+        "releases": "https://github.com/ninofelino12/yolo-photo/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/yolo-photo/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/yolo-photo/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-26T01:02:04Z",
+      "updated_at": "2026-12-26T02:02:07Z"
+    },
     {
       "name": "yolo-onix",
       "full_name": "ninofelino12/yolo-onix",
@@ -782,7 +805,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-25T12:56:39Z",
+      "pushed_at": "2026-12-25T22:23:43Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
