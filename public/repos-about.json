@@ -1,8 +1,54 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 71,
-  "generated_at": "2026-12-27T03:54:17Z",
+  "total_repos": 73,
+  "generated_at": "2026-12-27T12:31:54Z",
   "repositories": [
+    {
+      "name": "ocr-yolo",
+      "full_name": "ninofelino12/ocr-yolo",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/ocr-yolo",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/ocr-yolo",
+        "clone_https": "https://github.com/ninofelino12/ocr-yolo.git",
+        "clone_ssh": "git@github.com:ninofelino12/ocr-yolo.git",
+        "issues": "https://github.com/ninofelino12/ocr-yolo/issues",
+        "releases": "https://github.com/ninofelino12/ocr-yolo/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/ocr-yolo/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/ocr-yolo/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-27T12:28:33Z",
+      "updated_at": "2026-12-27T12:28:36Z"
+    },
+    {
+      "name": "ocr-neon",
+      "full_name": "ninofelino12/ocr-neon",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/ocr-neon",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/ocr-neon",
+        "clone_https": "https://github.com/ninofelino12/ocr-neon.git",
+        "clone_ssh": "git@github.com:ninofelino12/ocr-neon.git",
+        "issues": "https://github.com/ninofelino12/ocr-neon/issues",
+        "releases": "https://github.com/ninofelino12/ocr-neon/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/ocr-neon/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/ocr-neon/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-27T08:25:45Z",
+      "updated_at": "2026-12-27T08:25:49Z"
+    },
     {
       "name": "felino_project",
       "full_name": "ninofelino12/felino_project",
@@ -713,7 +759,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-26T21:18:01Z",
+      "pushed_at": "2026-12-27T03:54:18Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
