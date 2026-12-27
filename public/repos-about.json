@@ -1,7 +1,7 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 75,
-  "generated_at": "2026-12-26T21:18:00Z",
+  "total_repos": 71,
+  "generated_at": "2026-12-27T03:54:17Z",
   "repositories": [
     {
       "name": "felino_project",
@@ -23,7 +23,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/felino_project/main/README.md",
         "pages": null
       },
-      "pushed_at": "2026-12-26T09:16:22Z",
+      "pushed_at": "2026-12-26T23:55:26Z",
       "updated_at": "2026-12-26T10:16:25Z"
     },
     {
@@ -73,29 +73,6 @@
       "updated_at": "2026-12-25T14:13:15Z"
     },
     {
-      "name": "streamlit",
-      "full_name": "ninofelino12/streamlit",
-      "description": "YOLO Inventory - Streamlit app",
-      "about_url": "https://github.com/ninofelino12/streamlit",
-      "homepage_url": null,
-      "topics": [],
-      "visibility": "public",
-      "default_branch": "main",
-      "license": null,
-      "links": {
-        "repo": "https://github.com/ninofelino12/streamlit",
-        "clone_https": "https://github.com/ninofelino12/streamlit.git",
-        "clone_ssh": "git@github.com:ninofelino12/streamlit.git",
-        "issues": "https://github.com/ninofelino12/streamlit/issues",
-        "releases": "https://github.com/ninofelino12/streamlit/releases",
-        "raw_base": "https://raw.githubusercontent.com/ninofelino12/streamlit/main",
-        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/streamlit/main/README.md",
-        "pages": null
-      },
-      "pushed_at": "2026-12-25T04:44:15Z",
-      "updated_at": "2026-12-25T04:04:58Z"
-    },
-    {
       "name": "yolo-inventory",
       "full_name": "ninofelino12/yolo-inventory",
       "description": null,
@@ -117,29 +94,6 @@
       },
       "pushed_at": "2026-12-25T02:02:03Z",
       "updated_at": "2026-12-25T02:02:11Z"
-    },
-    {
-      "name": "pyapp-standalone",
-      "full_name": "ninofelino12/pyapp-standalone",
-      "description": null,
-      "about_url": "https://github.com/ninofelino12/pyapp-standalone",
-      "homepage_url": null,
-      "topics": [],
-      "visibility": "public",
-      "default_branch": "main",
-      "license": null,
-      "links": {
-        "repo": "https://github.com/ninofelino12/pyapp-standalone",
-        "clone_https": "https://github.com/ninofelino12/pyapp-standalone.git",
-        "clone_ssh": "git@github.com:ninofelino12/pyapp-standalone.git",
-        "issues": "https://github.com/ninofelino12/pyapp-standalone/issues",
-        "releases": "https://github.com/ninofelino12/pyapp-standalone/releases",
-        "raw_base": "https://raw.githubusercontent.com/ninofelino12/pyapp-standalone/main",
-        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/pyapp-standalone/main/README.md",
-        "pages": null
-      },
-      "pushed_at": "2026-12-25T01:45:55Z",
-      "updated_at": "2026-12-25T00:32:42Z"
     },
     {
       "name": "prd-fel",
@@ -232,29 +186,6 @@
       },
       "pushed_at": "2026-12-20T20:09:13Z",
       "updated_at": "2026-12-21T04:33:30Z"
-    },
-    {
-      "name": "ninofelino12-felino-chat-archive",
-      "full_name": "ninofelino12/ninofelino12-felino-chat-archive",
-      "description": null,
-      "about_url": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive",
-      "homepage_url": null,
-      "topics": [],
-      "visibility": "public",
-      "default_branch": "main",
-      "license": null,
-      "links": {
-        "repo": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive",
-        "clone_https": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive.git",
-        "clone_ssh": "git@github.com:ninofelino12/ninofelino12-felino-chat-archive.git",
-        "issues": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive/issues",
-        "releases": "https://github.com/ninofelino12/ninofelino12-felino-chat-archive/releases",
-        "raw_base": "https://raw.githubusercontent.com/ninofelino12/ninofelino12-felino-chat-archive/main",
-        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/ninofelino12-felino-chat-archive/main/README.md",
-        "pages": null
-      },
-      "pushed_at": "2026-12-20T10:32:38Z",
-      "updated_at": "2026-12-20T10:32:38Z"
     },
     {
       "name": "gemini-felino-go",
@@ -508,29 +439,6 @@
       },
       "pushed_at": "2026-12-15T12:20:48Z",
       "updated_at": "2026-12-15T07:02:54Z"
-    },
-    {
-      "name": "felino-kernel",
-      "full_name": "ninofelino12/felino-kernel",
-      "description": "Minimal Debian Live distro builder: terminal-first, Chrome-only GUI, GitHub app repository support",
-      "about_url": "https://github.com/ninofelino12/felino-kernel",
-      "homepage_url": null,
-      "topics": [],
-      "visibility": "public",
-      "default_branch": "main",
-      "license": null,
-      "links": {
-        "repo": "https://github.com/ninofelino12/felino-kernel",
-        "clone_https": "https://github.com/ninofelino12/felino-kernel.git",
-        "clone_ssh": "git@github.com:ninofelino12/felino-kernel.git",
-        "issues": "https://github.com/ninofelino12/felino-kernel/issues",
-        "releases": "https://github.com/ninofelino12/felino-kernel/releases",
-        "raw_base": "https://raw.githubusercontent.com/ninofelino12/felino-kernel/main",
-        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/felino-kernel/main/README.md",
-        "pages": null
-      },
-      "pushed_at": "2026-12-13T11:47:55Z",
-      "updated_at": "2026-12-13T11:26:35Z"
     },
     {
       "name": "unkernel",
@@ -805,7 +713,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-26T12:17:27Z",
+      "pushed_at": "2026-12-26T21:18:01Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
