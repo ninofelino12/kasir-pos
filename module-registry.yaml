@@ -1,0 +1,143 @@
+# FELINO POS Module Registry
+# This file is machine-readable configuration for FELINO Core.
+# Replace placeholder versions and repository URLs with verified release sources.
+
+application:
+  id: felino-pos
+  name: FELINO POS
+  version: 1.0.0
+  environment: development
+
+registry:
+  schema_version: 1
+  strict_mode: true
+
+modules:
+  - id: FELINO-CORE
+    name: felino.core
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: true
+    required: true
+    dependencies: []
+
+  - id: FELINO-DB
+    name: felino-database
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: true
+    required: true
+    dependencies:
+      - FELINO-CORE
+
+  - id: FELINO-AI
+    name: felino-ai
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: true
+    required: false
+    dependencies:
+      - FELINO-CORE
+
+  - id: FELINO-OCR
+    name: felino-ocr
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: true
+    required: false
+    dependencies:
+      - FELINO-CORE
+
+  - id: FELINO-CAMERA
+    name: felino-camera
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: true
+    required: false
+    dependencies:
+      - FELINO-CORE
+
+  - id: FELINO-PARSER
+    name: felino-parser
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: true
+    required: false
+    dependencies:
+      - FELINO-CORE
+      - FELINO-OCR
+      - FELINO-AI
+
+  - id: FELINO-STORAGE
+    name: felino-storage
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: true
+    required: false
+    dependencies:
+      - FELINO-CORE
+
+  - id: FELINO-AUTH
+    name: felino-auth
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: false
+    required: false
+    dependencies:
+      - FELINO-CORE
+
+  - id: FELINO-LOG
+    name: felino-logger
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: true
+    required: false
+    dependencies:
+      - FELINO-CORE
+
+  - id: FELINO-API
+    name: felino-api
+    version: "0.0.0"
+    repository: ""
+    source_type: git
+    enabled: true
+    required: false
+    dependencies:
+      - FELINO-CORE
+
+module_groups:
+  pos:
+    - FELINO-CORE
+    - FELINO-DB
+    - FELINO-API
+
+  cashbox:
+    - FELINO-DB
+    - FELINO-LOG
+
+  inventory:
+    - FELINO-DB
+    - FELINO-API
+
+  document_processing:
+    - FELINO-CAMERA
+    - FELINO-STORAGE
+    - FELINO-OCR
+    - FELINO-PARSER
+    - FELINO-AI
+
+settings:
+  auto_initialize: true
+  validate_dependencies: true
+  allow_optional_modules: true
+  check_version_compatibility: true
+  fail_on_missing_required_module: true
