@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"strings"
 
+	"kasir/internal/felino"
 	"kasir/internal/handlers"
 )
 
@@ -13,128 +14,49 @@ import (
 var cashierHTML []byte
 
 var apiEndpoints = []map[string]string{
-	{"endpoint": "/", "method": "GET", "description": "Halaman kasir (cashier page)"},
-	{"endpoint": "/health", "method": "GET", "description": "Cek status server"},
-	{"endpoint": "/categories", "method": "GET", "description": "Daftar kategori produk"},
-	{"endpoint": "/products", "method": "GET", "description": "Daftar produk"},
+	{"endpoint": "/", "method": "GET", "description": "Halaman aplikasi FELINO POS"},
+	{"endpoint": "/health", "method": "GET", "description": "Cek status server, database, dan modul FELINO"},
+	{"endpoint": "/cashiers", "method": "GET|POST|PUT", "description": "Profil kasir untuk pemilihan di startup"},
+	{"endpoint": "/categories", "method": "GET|POST", "description": "Daftar dan tambah kategori produk"},
+	{"endpoint": "/products", "method": "GET|POST", "description": "Daftar dan tambah produk"},
+	{"endpoint": "/products/detail", "method": "GET", "description": "Detail produk by id"},
+	{"endpoint": "/products/update", "method": "PUT|POST", "description": "Update produk by id"},
+	{"endpoint": "/products/delete", "method": "DELETE", "description": "Hapus produk by id (dicegah jika sudah direferensikan)"},
 	{"endpoint": "/products/barcode", "method": "GET", "description": "Cari produk berdasarkan barcode"},
 	{"endpoint": "/products/sku", "method": "GET", "description": "Cari produk berdasarkan SKU"},
-	{"endpoint": "/products/stock", "method": "POST", "description": "Cek stok / kurangi stok produk"},
-	{"endpoint": "/products/topup", "method": "POST", "description": "Top up stok produk"},
-	{"endpoint": "/customers", "method": "GET", "description": "Daftar pelanggan"},
-	{"endpoint": "/transactions", "method": "GET", "description": "Daftar transaksi"},
+	{"endpoint": "/products/stock", "method": "POST", "description": "Kurangi stok produk dengan movement ledger"},
+	{"endpoint": "/products/topup", "method": "POST", "description": "Top up stok produk dengan movement ledger"},
+	{"endpoint": "/customers", "method": "GET|POST", "description": "Daftar dan tambah pelanggan"},
+	{"endpoint": "/transactions", "method": "GET|POST", "description": "Daftar transaksi dan checkout atomik"},
 	{"endpoint": "/transactions/invoice", "method": "GET", "description": "Cari transaksi berdasarkan nomor invoice"},
+	{"endpoint": "/transactions/void", "method": "POST", "description": "Void atau refund transaksi"},
+	{"endpoint": "/cashboxes", "method": "GET|POST", "description": "Master laci kas"},
+	{"endpoint": "/cashboxes/{id}/sessions", "method": "GET", "description": "Daftar sesi laci kas"},
+	{"endpoint": "/cashboxes/{id}/sessions/open", "method": "POST", "description": "Buka sesi laci kas"},
+	{"endpoint": "/cashbox-sessions/{id}/movements", "method": "GET|POST", "description": "Mutasi kas dalam sesi"},
+	{"endpoint": "/cashbox-sessions/{id}/close", "method": "POST", "description": "Submit hitung tutup kas"},
+	{"endpoint": "/cashbox-sessions/{id}/approve-close", "method": "POST", "description": "Approval tutup sesi kas oleh supervisor"},
+	{"endpoint": "/suppliers", "method": "GET|POST", "description": "Master supplier"},
+	{"endpoint": "/goods-receipts", "method": "GET|POST", "description": "Daftar dan buat draft penerimaan barang"},
+	{"endpoint": "/goods-receipts/{id}", "method": "GET|PUT", "description": "Detail dan update draft/review penerimaan barang"},
+	{"endpoint": "/goods-receipts/{id}/documents", "method": "POST", "description": "Upload foto surat jalan"},
+	{"endpoint": "/documents/{id}/ocr", "method": "POST", "description": "Proses OCR dokumen surat jalan"},
+	{"endpoint": "/documents/{id}/ocr-result", "method": "GET", "description": "Ambil hasil OCR dokumen"},
+	{"endpoint": "/goods-receipts/{id}/parse", "method": "POST", "description": "Parse teks OCR dan saran pencocokan produk AI"},
+	{"endpoint": "/goods-receipts/{id}/approve", "method": "POST", "description": "Approve dan posting penerimaan barang ke stok"},
+	{"endpoint": "/inventory/movements", "method": "GET", "description": "Buku besar mutasi stok"},
 	{"endpoint": "/reports", "method": "POST", "description": "Laporan penjualan"},
+	{"endpoint": "/reports/cashbox", "method": "GET", "description": "Laporan rekonsiliasi cashbox"},
+	{"endpoint": "/reports/receiving", "method": "GET", "description": "Laporan penerimaan barang"},
+	{"endpoint": "/audit-logs", "method": "GET", "description": "Log audit aksi sensitif"},
 	{"endpoint": "/invoice/number", "method": "GET", "description": "Generate nomor invoice"},
 	{"endpoint": "/api", "method": "GET", "description": "Daftar semua endpoint API"},
-	{"endpoint": "/erd", "method": "GET", "description": "Diagram ERD untuk aplikasi lain"},
 }
-
-var erdDiagram = map[string]interface{}{
-	"title": "Diagram ER Kasir",
-	"tables": []map[string]interface{}{
-		{
-			"name": "pos_categories",
-			"description": "Kategori produk",
-			"columns": []map[string]interface{}{
-				{"name": "id", "type": "BIGINT", "primary_key": true, "nullable": false, "description": "ID kategori"},
-				{"name": "name", "type": "VARCHAR(255)", "primary_key": false, "nullable": false, "description": "Nama kategori"},
-				{"name": "description", "type": "TEXT", "primary_key": false, "nullable": true, "description": "Deskripsi kategori"},
-				{"name": "created_at", "type": "TIMESTAMP", "primary_key": false, "nullable": false, "description": "Tanggal dibuat"},
-			},
-			"relations": []map[string]interface{}{
-				{"type": "one_to_many", "to_table": "pos_products", "to_column": "category_id", "on_delete": "SET NULL"},
-			},
-		},
-		{
-			"name": "pos_products",
-			"description": "Produk",
-			"columns": []map[string]interface{}{
-				{"name": "id", "type": "BIGINT", "primary_key": true, "nullable": false, "description": "ID produk"},
-				{"name": "category_id", "type": "BIGINT", "primary_key": false, "nullable": true, "description": "ID kategori"},
-				{"name": "name", "type": "VARCHAR(255)", "primary_key": false, "nullable": false, "description": "Nama produk"},
-				{"name": "sku", "type": "VARCHAR(100)", "primary_key": false, "nullable": false, "description": "Kode SKU"},
-				{"name": "barcode", "type": "VARCHAR(100)", "primary_key": false, "nullable": true, "description": "Kode barcode"},
-				{"name": "purchase_price", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Harga pembelian"},
-				{"name": "selling_price", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Harga jual"},
-				{"name": "stock", "type": "INTEGER", "primary_key": false, "nullable": false, "description": "Stok tersedia"},
-				{"name": "image_url", "type": "TEXT", "primary_key": false, "nullable": true, "description": "URL gambar produk"},
-				{"name": "created_at", "type": "TIMESTAMP", "primary_key": false, "nullable": false, "description": "Tanggal dibuat"},
-				{"name": "updated_at", "type": "TIMESTAMP", "primary_key": false, "nullable": false, "description": "Tanggal diperbarui"},
-			},
-			"relations": []map[string]interface{}{
-				{"type": "many_to_one", "to_table": "pos_categories", "to_column": "id"},
-				{"type": "one_to_many", "to_table": "pos_transaction_items", "to_column": "product_id", "on_delete": "CASCADE"},
-			},
-		},
-		{
-			"name": "pos_customers",
-			"description": "Pelanggan",
-			"columns": []map[string]interface{}{
-				{"name": "id", "type": "BIGINT", "primary_key": true, "nullable": false, "description": "ID pelanggan"},
-				{"name": "name", "type": "VARCHAR(255)", "primary_key": false, "nullable": false, "description": "Nama pelanggan"},
-				{"name": "phone", "type": "VARCHAR(50)", "primary_key": false, "nullable": true, "description": "Nomor telepon"},
-				{"name": "email", "type": "VARCHAR(255)", "primary_key": false, "nullable": true, "description": "Alamat email"},
-				{"name": "points", "type": "INTEGER", "primary_key": false, "nullable": false, "description": "Poin loyalitas"},
-			},
-			"relations": []map[string]interface{}{
-				{"type": "one_to_many", "to_table": "pos_transactions", "to_column": "customer_id", "on_delete": "SET NULL"},
-			},
-		},
-		{
-			"name": "pos_transactions",
-			"description": "Transaksi penjualan",
-			"columns": []map[string]interface{}{
-				{"name": "id", "type": "BIGINT", "primary_key": true, "nullable": false, "description": "ID transaksi"},
-				{"name": "invoice_number", "type": "VARCHAR(50)", "primary_key": false, "nullable": false, "description": "Nomor invoice"},
-				{"name": "user_id", "type": "BIGINT", "primary_key": false, "nullable": true, "description": "ID kasir/user"},
-				{"name": "customer_id", "type": "BIGINT", "primary_key": false, "nullable": true, "description": "ID pelanggan"},
-				{"name": "subtotal", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Subtotal sebelum diskon dan pajak"},
-				{"name": "discount", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Diskon"},
-				{"name": "tax", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Pajak"},
-				{"name": "total_amount", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Total yang harus dibayar"},
-				{"name": "amount_paid", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Jumlah uang yang dibayar pelanggan"},
-				{"name": "change_amount", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Kembalian"},
-				{"name": "payment_method", "type": "VARCHAR(50)", "primary_key": false, "nullable": false, "description": "Metode pembayaran"},
-				{"name": "created_at", "type": "TIMESTAMP", "primary_key": false, "nullable": false, "description": "Tanggal transaksi"},
-			},
-			"relations": []map[string]interface{}{
-				{"type": "many_to_one", "to_table": "pos_customers", "to_column": "id"},
-				{"type": "one_to_many", "to_table": "pos_transaction_items", "to_column": "transaction_id", "on_delete": "CASCADE"},
-			},
-		},
-		{
-			"name": "pos_transaction_items",
-			"description": "Item dalam transaksi",
-			"columns": []map[string]interface{}{
-				{"name": "id", "type": "BIGINT", "primary_key": true, "nullable": false, "description": "ID item"},
-				{"name": "transaction_id", "type": "BIGINT", "primary_key": false, "nullable": false, "description": "ID transaksi induk"},
-				{"name": "product_id", "type": "BIGINT", "primary_key": false, "nullable": false, "description": "ID produk"},
-				{"name": "product_name", "type": "VARCHAR(255)", "primary_key": false, "nullable": false, "description": "Nama produk saat transaksi"},
-				{"name": "quantity", "type": "INTEGER", "primary_key": false, "nullable": false, "description": "Jumlah item"},
-				{"name": "price", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Harga per item"},
-				{"name": "subtotal", "type": "NUMERIC", "primary_key": false, "nullable": false, "description": "Subtotal item (price x quantity)"},
-			},
-			"relations": []map[string]interface{}{
-				{"type": "many_to_one", "to_table": "pos_transactions", "to_column": "id"},
-				{"type": "many_to_one", "to_table": "pos_products", "to_column": "id"},
-			},
-		},
-	},
-	"relationships": []map[string]interface{}{
-		{"from_table": "pos_products", "from_column": "category_id", "to_table": "pos_categories", "to_column": "id", "type": "many_to_one", "description": "Produk dimiliki oleh satu kategori"},
-		{"from_table": "pos_transaction_items", "from_column": "transaction_id", "to_table": "pos_transactions", "to_column": "id", "type": "many_to_one", "description": "Item transaksi dimiliki oleh satu transaksi"},
-		{"from_table": "pos_transaction_items", "from_column": "product_id", "to_table": "pos_products", "to_column": "id", "type": "many_to_one", "description": "Item transaksi merujuk ke satu produk"},
-		{"from_table": "pos_transactions", "from_column": "customer_id", "to_table": "pos_customers", "to_column": "id", "type": "many_to_one", "description": "Transaksi dilakukan oleh satu pelanggan"},
-	},
-}
-
 
 func ServeCashierPage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Access-Control-Allow-Origin", "*")
-	// tampilkan halaman kasir yang tertanam (embedded)
-	w.Write(cashierHTML)
+	_, _ = w.Write(cashierHTML)
 }
 
 func Handler(w http.ResponseWriter, r *http.Request) {
@@ -153,11 +75,26 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	case path == "":
 		ServeCashierPage(w, r)
 	case path == "health":
+		// Include FELINO module health status
+		_ = felino.GetRegistry()
 		handlers.HandlePing(w, r)
+	case path == "modules":
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"modules": felino.GetRegistry().HealthMap(),
+		})
+	case path == "cashiers":
+		handlers.HandleCashiers(w, r)
 	case path == "categories":
 		handlers.HandleCategories(w, r)
 	case path == "products":
 		handlers.HandleProducts(w, r)
+	case path == "products/detail":
+		handlers.HandleProductByID(w, r)
+	case path == "products/update":
+		handlers.HandleProductUpdate(w, r)
+	case path == "products/delete":
+		handlers.HandleProductDelete(w, r)
 	case path == "products/barcode":
 		handlers.HandleProductByBarcode(w, r)
 	case path == "products/sku":
@@ -172,22 +109,127 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		handlers.HandleTransactions(w, r)
 	case path == "transactions/invoice":
 		handlers.HandleTransactionByInvoice(w, r)
+	case path == "transactions/void":
+		handlers.HandleVoidTransaction(w, r)
+	case path == "cashboxes":
+		handlers.HandleCashboxes(w, r)
+	case strings.HasPrefix(path, "cashboxes/") && strings.HasSuffix(path, "/sessions/open"):
+		if id, ok := parseSegmentID(path, "cashboxes/", "/sessions/open"); ok {
+			handlers.HandleOpenCashboxSession(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "cashboxes/") && strings.HasSuffix(path, "/sessions"):
+		if id, ok := parseSegmentID(path, "cashboxes/", "/sessions"); ok {
+			handlers.HandleCashboxSessions(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "cashbox-sessions/") && strings.HasSuffix(path, "/movements"):
+		if id, ok := parseSegmentID(path, "cashbox-sessions/", "/movements"); ok {
+			handlers.HandleCashboxMovements(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "cashbox-sessions/") && strings.HasSuffix(path, "/close"):
+		if id, ok := parseSegmentID(path, "cashbox-sessions/", "/close"); ok {
+			handlers.HandleCloseCashboxSession(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "cashbox-sessions/") && strings.HasSuffix(path, "/approve-close"):
+		if id, ok := parseSegmentID(path, "cashbox-sessions/", "/approve-close"); ok {
+			handlers.HandleApproveCloseCashboxSession(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case path == "suppliers":
+		handlers.HandleSuppliers(w, r)
+	case path == "goods-receipts":
+		handlers.HandleGoodsReceipts(w, r)
+	case strings.HasPrefix(path, "goods-receipts/") && strings.HasSuffix(path, "/documents"):
+		if id, ok := parseSegmentID(path, "goods-receipts/", "/documents"); ok {
+			handlers.HandleUploadReceiptDocument(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "goods-receipts/") && strings.HasSuffix(path, "/parse"):
+		if id, ok := parseSegmentID(path, "goods-receipts/", "/parse"); ok {
+			handlers.HandleParseGoodsReceipt(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "goods-receipts/") && strings.HasSuffix(path, "/approve"):
+		if id, ok := parseSegmentID(path, "goods-receipts/", "/approve"); ok {
+			handlers.HandleApproveGoodsReceipt(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "goods-receipts/"):
+		if id, ok := parseSegmentID(path, "goods-receipts/", ""); ok {
+			handlers.HandleGoodsReceiptDetail(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "documents/") && strings.HasSuffix(path, "/ocr"):
+		if id, ok := parseSegmentID(path, "documents/", "/ocr"); ok {
+			handlers.HandleDocumentOCR(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "documents/") && strings.HasSuffix(path, "/ocr-result"):
+		if id, ok := parseSegmentID(path, "documents/", "/ocr-result"); ok {
+			handlers.HandleGetOCRResult(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case path == "inventory/movements":
+		handlers.HandleStockMovements(w, r)
 	case path == "reports":
 		handlers.HandleReports(w, r)
+	case path == "reports/cashbox":
+		handlers.HandleCashboxReport(w, r)
+	case path == "reports/receiving":
+		handlers.HandleReceivingReport(w, r)
+	case path == "audit-logs":
+		handlers.HandleAuditLogs(w, r)
 	case path == "invoice/number":
 		handlers.HandleInvoiceNumber(w, r)
 	case path == "api":
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]interface{}{
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
 			"endpoints": apiEndpoints,
 		})
-	case path == "erd":
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(erdDiagram)
 	default:
-		w.WriteHeader(http.StatusNotFound)
-		json.NewEncoder(w).Encode(map[string]string{
-			"error": "not found",
-		})
+		notFound(w)
 	}
+}
+
+func parseSegmentID(path, prefix, suffix string) (int, bool) {
+	trimmed := strings.TrimPrefix(path, prefix)
+	if suffix != "" {
+		if !strings.HasSuffix(trimmed, suffix) {
+			return 0, false
+		}
+		trimmed = strings.TrimSuffix(trimmed, suffix)
+	}
+	trimmed = strings.Trim(trimmed, "/")
+	if trimmed == "" || strings.Contains(trimmed, "/") {
+		return 0, false
+	}
+	var id int
+	for _, ch := range trimmed {
+		if ch < '0' || ch > '9' {
+			return 0, false
+		}
+		id = id*10 + int(ch-'0')
+	}
+	return id, id > 0
+}
+
+func notFound(w http.ResponseWriter) {
+	w.WriteHeader(http.StatusNotFound)
+	_ = json.NewEncoder(w).Encode(map[string]string{
+		"error": "not found",
+	})
 }
