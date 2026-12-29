@@ -1,8 +1,31 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 74,
-  "generated_at": "2026-12-29T22:59:00Z",
+  "total_repos": 75,
+  "generated_at": "2026-12-29T23:47:07Z",
   "repositories": [
+    {
+      "name": "felino-auth",
+      "full_name": "ninofelino12/felino-auth",
+      "description": "Reusable authentication module for Felino Core",
+      "about_url": "https://github.com/ninofelino12/felino-auth",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": "NOASSERTION",
+      "links": {
+        "repo": "https://github.com/ninofelino12/felino-auth",
+        "clone_https": "https://github.com/ninofelino12/felino-auth.git",
+        "clone_ssh": "git@github.com:ninofelino12/felino-auth.git",
+        "issues": "https://github.com/ninofelino12/felino-auth/issues",
+        "releases": "https://github.com/ninofelino12/felino-auth/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/felino-auth/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/felino-auth/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-29T23:40:13Z",
+      "updated_at": "2026-12-29T23:27:07Z"
+    },
     {
       "name": "ocr-yolo",
       "full_name": "ninofelino12/ocr-yolo",
@@ -782,7 +805,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-29T14:25:17Z",
+      "pushed_at": "2026-12-29T23:46:56Z",
       "updated_at": "2026-11-30T23:42:09Z"
     },
     {
