@@ -67,17 +67,43 @@ The initial role model is:
 |---|---|
 | Administrator | Configure application, users, products, permissions, and all operational data |
 | Supervisor | Approve voids, discounts above cashier limits, cashbox closing adjustments, and receiving |
-| Cashier | Open assigned cashbox, create sales, accept payments, and submit closing count |
+| Cashier | Be selected at startup, open a cashbox session, create sales, accept payments, and submit closing count |
 | Warehouse Operator | Capture delivery notes, prepare receiving records, and enter received quantities |
 | Inventory Manager | Review stock movements, approve receiving, and manage stock corrections |
 
-Authentication and role enforcement may be delivered in a later implementation phase, but sensitive actions must be designed with actor identity and audit fields from the beginning.
+**Initial cashier access is selection-only, without a password or PIN.** At application startup, the user selects an active cashier profile from a list. This identifies who is operating the POS for transaction and cashbox attribution; it is not authentication and must not be treated as a security boundary. Password/PIN login and permission enforcement are deferred to a later phase. Sensitive actions must still record the selected cashier identity and timestamp.
 
 ---
 
 ## 4. Functional Requirements
 
-### 4.1 Product and Category Management
+### 4.1 Cashier Profiles and Startup Selection
+
+The POS supports multiple cashier profiles. At the beginning of use, the operator must choose which cashier is currently using the application.
+
+**Startup workflow**
+1. Show a cashier selection screen before opening the POS workspace.
+2. Display active cashier profiles with clear names and optional avatar/color identifiers.
+3. Operator selects one cashier.
+4. Store the selected cashier ID as the active POS identity for the current browser/device session.
+5. Continue to the cashbox/session step and then the POS screen.
+6. Provide a visible cashier name and a switch-cashier action.
+
+**Initial release rules**
+- No password, PIN, OTP, or account login is required.
+- Cashier profiles are created and managed by an administrator or setup operator.
+- Only active cashier profiles appear in the selection list.
+- Every sale, cashbox session, cash movement, receiving action, and audit event must store the selected cashier/operator ID where applicable.
+- Do not use a free-text cashier name as the identity key; use a stable cashier ID.
+- Switching cashier must not silently transfer an active cashbox session. The current session must be closed or explicitly handed over through a recorded handover workflow.
+- If the browser is refreshed, restore the selected cashier for that device session where possible. Provide an explicit switch-cashier option.
+- Because there is no password, anyone with access to the device can select another cashier. Display this limitation in setup documentation.
+
+**Future authentication**
+- Password/PIN authentication can be added later without changing sale and cashbox ownership references.
+- Keep cashier profile identity separate from authentication credentials.
+
+### 4.2 Product and Category Management
 
 - Create, view, update, and deactivate products and categories.
 - Store product name, SKU, barcode, category, purchase price, selling price, unit, reorder level, and optional image.
@@ -86,7 +112,7 @@ Authentication and role enforcement may be delivered in a later implementation p
 - Support product search by name, SKU, or barcode.
 - Prevent hard deletion of products referenced by posted transactions or stock movements.
 
-### 4.2 POS / Sales
+### 4.3 POS / Sales
 
 **Main workflow**
 
@@ -114,7 +140,7 @@ Authentication and role enforcement may be delivered in a later implementation p
 - Voids/refunds must be separate audited operations, not silent edits to posted sales.
 - Offline sales must have a stable client-generated idempotency key to prevent duplicate posting during synchronization.
 
-### 4.3 Cashbox Management
+### 4.4 Cashbox Management
 
 Each cashier shift operates with a cashbox session.
 
@@ -157,7 +183,7 @@ Non-cash payments must not increase physical cashbox balance. Each movement must
 - Provide cashbox session history and movement detail.
 - Cashbox reports must reconcile with payment records.
 
-### 4.4 Goods Receiving
+### 4.5 Goods Receiving
 
 Goods receiving records inventory arriving from a supplier.
 
@@ -188,7 +214,7 @@ Goods receiving records inventory arriving from a supplier.
 - Prevent duplicate posting through idempotency and status checks.
 - Allow manual entry if OCR is unavailable or inaccurate.
 
-### 4.5 OCR and Document Intelligence
+### 4.6 OCR and Document Intelligence
 
 OCR is an assistance tool, not the source of truth.
 
@@ -230,7 +256,7 @@ OCR is an assistance tool, not the source of truth.
 - Show validation errors before approval.
 - Keep a record of original extracted values and user corrections.
 
-### 4.6 Inventory and Stock Ledger
+### 4.7 Inventory and Stock Ledger
 
 - Maintain current stock per product and location.
 - Record every stock change as an immutable stock movement.
@@ -242,7 +268,7 @@ OCR is an assistance tool, not the source of truth.
 - Stock balance must be reconcilable from the movement ledger.
 - Use database transactions and row-level locking or equivalent concurrency control for stock-sensitive operations.
 
-### 4.7 Customers
+### 4.8 Customers
 
 - Create and update customer records.
 - Store name, phone, email, and optional membership information.
@@ -250,7 +276,7 @@ OCR is an assistance tool, not the source of truth.
 - Link customer to a sale when provided.
 - Avoid exposing unnecessary customer data in public endpoints.
 
-### 4.8 Reports
+### 4.9 Reports
 
 Initial reports:
 
@@ -272,6 +298,7 @@ Reports must use consistent date/time handling and must distinguish draft, poste
 
 ### 5.1 Main Navigation
 
+- Cashier Selection (startup screen)
 - Dashboard
 - POS / Cashier
 - Products
@@ -329,7 +356,8 @@ The following is a logical target model. Names and columns must be reconciled wi
 | `pos_categories` | Product categories |
 | `pos_products` | Product master |
 | `pos_customers` | Customer master |
-| `pos_users` | Application users, if auth is implemented locally |
+| `pos_cashiers` | Cashier profiles selected at POS startup; no credentials in initial release |
+| `pos_users` | Administrative/authenticated users, if auth is implemented locally |
 | `pos_sales` | Sales header |
 | `pos_sale_items` | Sales detail |
 | `pos_payments` | Payment records |
@@ -485,6 +513,13 @@ Target behavior:
 
 ## 12. Acceptance Criteria
 
+### Cashier Selection
+- Application displays active cashier profiles before entering the POS.
+- Operator can select a cashier without entering a password or PIN.
+- The selected cashier ID is attached to sales and cashbox sessions.
+- Switching cashier cannot silently take over an active session.
+- Inactive cashier profiles cannot be selected.
+
 ### POS
 - A cashier can scan/search products, build a cart, and complete a sale.
 - Checkout uses authoritative database prices.
@@ -560,6 +595,7 @@ Target behavior:
 - Operational reports and dashboard.
 
 ### Phase 5: Hardening
+- Optional PIN/password authentication and permission enforcement.
 - Authentication and permissions.
 - Offline synchronization reliability.
 - Audit log review.
@@ -572,7 +608,7 @@ Target behavior:
 
 These decisions must be confirmed during implementation, not guessed in business logic:
 
-1. Whether a cashbox is assigned to one cashier or shared by a shift.
+1. Whether a cashbox is assigned to one cashier or shared by a shift. Initial default: one active cashier identity per cashbox session.
 2. Whether multiple payment methods per sale are required in the first release.
 3. Whether negative stock is always blocked or allowed by supervisor permission.
 4. Whether receiving requires a purchase order or supports direct delivery.
