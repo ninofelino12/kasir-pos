@@ -89,6 +89,8 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		handlers.HandleCategories(w, r)
 	case path == "products":
 		handlers.HandleProducts(w, r)
+	case path == "products/from-ocr" || path == "products/from-receipt" || path == "products/from-delivery-note":
+		handlers.HandleCreateProductFromOCR(w, r)
 	case path == "products/detail":
 		handlers.HandleProductByID(w, r)
 	case path == "products/update":
@@ -150,6 +152,18 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	case strings.HasPrefix(path, "goods-receipts/") && strings.HasSuffix(path, "/documents"):
 		if id, ok := parseSegmentID(path, "goods-receipts/", "/documents"); ok {
 			handlers.HandleUploadReceiptDocument(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "goods-receipts/") && strings.HasSuffix(path, "/products"):
+		if id, ok := parseSegmentID(path, "goods-receipts/", "/products"); ok {
+			handlers.HandleCreateProductFromReceipt(w, r, id)
+		} else {
+			notFound(w)
+		}
+	case strings.HasPrefix(path, "goods-receipts/") && strings.HasSuffix(path, "/create-product"):
+		if id, ok := parseSegmentID(path, "goods-receipts/", "/create-product"); ok {
+			handlers.HandleCreateProductFromReceipt(w, r, id)
 		} else {
 			notFound(w)
 		}
