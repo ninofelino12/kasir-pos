@@ -1,8 +1,31 @@
 {
   "owner": "ninofelino12",
   "total_repos": 75,
-  "generated_at": "2026-12-29T23:47:07Z",
+  "generated_at": "2026-12-30T02:36:40Z",
   "repositories": [
+    {
+      "name": "kasir-pos",
+      "full_name": "ninofelino12/kasir-pos",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/kasir-pos",
+      "homepage_url": "https://kasir-pos-drab.vercel.app",
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/kasir-pos",
+        "clone_https": "https://github.com/ninofelino12/kasir-pos.git",
+        "clone_ssh": "git@github.com:ninofelino12/kasir-pos.git",
+        "issues": "https://github.com/ninofelino12/kasir-pos/issues",
+        "releases": "https://github.com/ninofelino12/kasir-pos/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
+        "pages": "https://ninofelino12.github.io/kasir-pos/"
+      },
+      "pushed_at": "2026-12-30T02:36:27Z",
+      "updated_at": "2026-12-29T23:59:05Z"
+    },
     {
       "name": "felino-auth",
       "full_name": "ninofelino12/felino-auth",
@@ -784,29 +807,6 @@
       },
       "pushed_at": "2026-12-01T05:24:55Z",
       "updated_at": "2026-12-01T03:43:59Z"
-    },
-    {
-      "name": "kasir-pos",
-      "full_name": "ninofelino12/kasir-pos",
-      "description": null,
-      "about_url": "https://github.com/ninofelino12/kasir-pos",
-      "homepage_url": "https://kasir-pos-drab.vercel.app",
-      "topics": [],
-      "visibility": "public",
-      "default_branch": "main",
-      "license": null,
-      "links": {
-        "repo": "https://github.com/ninofelino12/kasir-pos",
-        "clone_https": "https://github.com/ninofelino12/kasir-pos.git",
-        "clone_ssh": "git@github.com:ninofelino12/kasir-pos.git",
-        "issues": "https://github.com/ninofelino12/kasir-pos/issues",
-        "releases": "https://github.com/ninofelino12/kasir-pos/releases",
-        "raw_base": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main",
-        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
-        "pages": "https://ninofelino12.github.io/kasir-pos/"
-      },
-      "pushed_at": "2026-12-29T23:46:56Z",
-      "updated_at": "2026-11-30T23:42:09Z"
     },
     {
       "name": "neonops",
