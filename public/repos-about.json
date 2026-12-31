@@ -1,8 +1,31 @@
 {
   "owner": "ninofelino12",
-  "total_repos": 76,
-  "generated_at": "2026-12-31T04:44:12Z",
+  "total_repos": 77,
+  "generated_at": "2026-12-31T13:47:32Z",
   "repositories": [
+    {
+      "name": "felino-iot-manager",
+      "full_name": "ninofelino12/felino-iot-manager",
+      "description": null,
+      "about_url": "https://github.com/ninofelino12/felino-iot-manager",
+      "homepage_url": null,
+      "topics": [],
+      "visibility": "public",
+      "default_branch": "main",
+      "license": null,
+      "links": {
+        "repo": "https://github.com/ninofelino12/felino-iot-manager",
+        "clone_https": "https://github.com/ninofelino12/felino-iot-manager.git",
+        "clone_ssh": "git@github.com:ninofelino12/felino-iot-manager.git",
+        "issues": "https://github.com/ninofelino12/felino-iot-manager/issues",
+        "releases": "https://github.com/ninofelino12/felino-iot-manager/releases",
+        "raw_base": "https://raw.githubusercontent.com/ninofelino12/felino-iot-manager/main",
+        "readme_raw": "https://raw.githubusercontent.com/ninofelino12/felino-iot-manager/main/README.md",
+        "pages": null
+      },
+      "pushed_at": "2026-12-31T13:39:16Z",
+      "updated_at": "2026-12-31T13:38:49Z"
+    },
     {
       "name": "cad-enclosure",
       "full_name": "ninofelino12/cad-enclosure",
@@ -46,7 +69,7 @@
         "readme_raw": "https://raw.githubusercontent.com/ninofelino12/kasir-pos/main/README.md",
         "pages": "https://ninofelino12.github.io/kasir-pos/"
       },
-      "pushed_at": "2026-12-30T23:11:57Z",
+      "pushed_at": "2026-12-31T04:44:13Z",
       "updated_at": "2026-12-29T23:59:05Z"
     },
     {
